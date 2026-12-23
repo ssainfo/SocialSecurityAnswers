@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Security Benefits Calculator 2026 - Social Security Answers</title>
-    <meta name="description" content="Estimate your 2026 Social Security benefits: SSI ($943 max), SSDI (~$1,630 avg), Retirement (up to $4,152 max at FRA), Medicare costs ($185 Part B). Free & updated!">
-    <meta name="keywords" content="social security calculator 2026, ssi calculator, ssdi estimate, retirement benefit calculator, medicare premium 2026, benefits estimator">
+    <title>Social Security Benefits Calculator 2027 - Social Security Answers</title>
+    <meta name="description" content="Estimate your 2027 Social Security benefits: SSI ($1,029 max), SSDI, retirement (up to $4,188 max at FRA) and Medicare costs ($209.40 Part B). Free and updated.">
+    <meta name="keywords" content="social security calculator 2027, ssi calculator, ssdi estimate, retirement benefit calculator, medicare premium 2027, benefits estimator">
     <meta name="robots" content="index, follow">
     <!-- Open Graph / Twitter -->
     <meta property="og:title" content="2026 Social Security Benefits Calculator - Free & Accurate">
-    <meta property="og:description" content="Estimate SSI, SSDI, Retirement, and Medicare costs for 2026. Updated with 2.8% COLA, $943 SSI max, $185 Part B premium.">
-    <meta property="og:image" content="https://www.ssaanswers.com/images/calculator-og-2026.jpg">
-    <meta property="og:url" content="https://www.ssaanswers.com/calculator.html">
+    <meta property="og:description" content="Estimate SSI, SSDI, Retirement, and Medicare costs for 2027. Updated with the 3.6% COLA, $1,029 SSI max, $209.40 Part B premium.">
+    <meta property="og:image" content="https://ssaanswers.com/images/calculator-og-2026.jpg">
+    <meta property="og:url" content="https://ssaanswers.com/calculator">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://www.ssaanswers.com/calculator.html">
+    <link rel="canonical" href="https://ssaanswers.com/calculator">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;700&display=swap" rel="stylesheet">
@@ -148,7 +148,7 @@
 <body>
     <header class="banner">
         <div class="banner-content">
-            <h1>Social Security Answers</h1>
+            <p class="site-name" style="font-size:2rem;font-weight:700;margin:0;">Social Security Answers</p>
             <p class="tagline">Your Guide to Benefits, Simplified <span class="sign">✨ SS Made Easy</span></p>
         </div>
     </header>
@@ -157,7 +157,7 @@
     <div class="cta-container">
         <div class="medicaid-cta">
             <a href="/medicaid.html" class="medicaid-btn">
-                <span class="btn-text">🏥 Medicaid 2026</span>
+                <span class="btn-text">🏥 Medicaid</span>
                 <span class="btn-subtext">Explore Benefits & Apply</span>
             </a>
         </div>
@@ -169,26 +169,27 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/news.html">News</a></li>
                 <li><a href="/replacement.html">Card Replacement</a></li>
+                <li><a href="/ssaonline.html">my Social Security Account</a></li>
                 <li><a href="/retirement.html">Retirement</a></li>
                 <li><a href="/medicare.html">Medicare</a></li>
                 <li><a href="/disability.html">Disability</a></li>
                 <li><a href="/survivor.html">Survivor</a></li>
                 <li><a href="/tax.html">Tax</a></li>
+                <li><a href="/ssi.html">SSI</a></li>
+                <li><a href="/calculator.html" class="active">Calculator</a></li>
                 <li><a href="/medicaid.html">Medicaid</a></li>
                 <li><a href="/housing.html">Housing</a></li>
                 <li><a href="/faq.html">FAQ</a></li>
                 <li><a href="/fraud.html">Fraud</a></li>
-                <li><a href="/ssi.html">SSI</a></li>
                 <li><a href="/shelter.html">Shelter</a></li>
                 <li><a href="/about.html">About</a></li>
-                <li><a href="/calculator.html" class="active">Calculator</a></li>
             </ul>
         </div>
     </nav>
 
     <section class="hero">
-        <h1>Your 2026 Benefits Calculator</h1>
-        <p>Estimate your SSI, SSDI, Retirement, and Medicare costs — free, accurate, and updated for 2026!</p>
+        <h1>Your 2027 Benefits Calculator</h1>
+        <p>Estimate your SSI, SSDI, Retirement, and Medicare costs — updated with 2027 figures.</p>
         <a href="#calculator-form" class="cta-button">Start Now</a>
     </section>
 
@@ -196,7 +197,7 @@
         <section class="content-section">
             <div class="calculator-wrapper" id="calculator-form">
                 <h2>Calculate Your Benefits</h2>
-                <p>Enter your details below for personalized 2026 estimates. Results update instantly. These are approximations—official amounts are determined by SSA/CMS.</p>
+                <p>Enter your details below for personalized 2027 estimates. Results update instantly. These are approximations—official amounts are determined by SSA/CMS.</p>
 
                 <div class="form-group">
                     <label for="age"><i class="fas fa-user"></i> Your Age:</label>
@@ -226,6 +227,12 @@
                     <label for="work-years"><i class="fas fa-briefcase"></i> Years of Substantial Work:</label>
                     <input type="number" id="work-years" min="0" max="50" placeholder="e.g., 20" oninput="calculateBenefits()">
                     <small>For SSDI/Retirement credit estimates.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="avg-earnings"><i class="fas fa-chart-line"></i> Average Yearly Earnings During Working Years ($):</label>
+                    <input type="number" id="avg-earnings" min="0" placeholder="e.g., 45000" oninput="calculateBenefits()">
+                    <small>Used to estimate your retirement/SSDI benefit. Today's dollars are fine for a rough estimate.</small>
                 </div>
 
                 <div class="form-group">
@@ -281,7 +288,7 @@
             </div>
 
             <div class="calculator-result">
-                <h3>Your Estimated 2026 Benefits</h3>
+                <h3>Your Estimated 2027 Benefits</h3>
                 <div class="result-item">
                     <p><strong>SSI (Federal):</strong> <span id="ssi-result">$0 / month</span></p>
                 </div>
@@ -304,7 +311,7 @@
                     <div class="bar" id="ssdi-bar" style="height:0%; background:#32cd32;">SSDI: $0</div>
                     <div class="bar" id="retirement-bar" style="height:0%; background:#ff6347;">Retirement: $0</div>
                 </div>
-                <p class="chart-note">Chart max scale: $4,152 (2026 SSA high-earner retirement max at FRA).</p>
+                <p class="chart-note">Chart max scale: $4,188 (2027 maximum retirement benefit at full retirement age).</p>
             </div>
 
             <!-- Parent-to-Child Deeming Chart -->
@@ -325,10 +332,10 @@
             <div class="topic-box">
                 <h3>How These Estimates Work</h3>
                 <ul>
-                    <li><strong>SSI:</strong> Federal Benefit Rate ($943 individual / $1,415 couple) minus countable income. Deeming applies for children under 18.</li>
-                    <li><strong>SSDI:</strong> Rough estimate based on years worked and average earnings (actual requires SSA record).</li>
-                    <li><strong>Retirement:</strong> Very approximate PIA calculation (90/32/15 bend points) — real value from my Social Security.</li>
-                    <li><strong>Medicare:</strong> Eligibility at 65 or after 24 months SSDI; standard Part B $185/month + possible IRMAA.</li>
+                    <li><strong>SSI:</strong> Federal Benefit Rate ($1,029 individual / $1,544 couple for 2027) minus countable income. Deeming applies for children under 18.</li>
+                    <li><strong>SSDI:</strong> Rough estimate from your average yearly earnings and years worked, using the same formula as retirement (actual amount requires your SSA earnings record).</li>
+                    <li><strong>Retirement:</strong> Estimates your average indexed monthly earnings (AIME) by spreading your average yearly earnings over SSA's 35-year period, then applies the 2027 benefit formula (90% / 32% / 15% with bend points $1,340 and $8,077, which apply to people who become eligible in 2027). SSA indexes past earnings and uses your highest 35 years, so treat this as a rough estimate — your real estimate is in <a href="https://www.ssa.gov/myaccount/" target="_blank">my Social Security</a>.</li>
+                    <li><strong>Medicare:</strong> Eligibility at 65 or after 24 months SSDI; standard Part B premium $209.40/month in 2027 + possible IRMAA.</li>
                 </ul>
                 <p>For accurate numbers, create a <a href="https://www.ssa.gov/myaccount/" target="_blank">my Social Security</a> account or contact SSA at 1-800-772-1213.</p>
             </div>
@@ -381,36 +388,57 @@
 
     <script src="script.js"></script>
     <script>
-        // 2026 SSA/CMS data
-        const SSI_FBR_INDIVIDUAL = 943;
-        const SSI_FBR_COUPLE = 1415;
+        // 2027 SSA/CMS figures (ssa.gov 2027 COLA fact sheet, ssa.gov bend points, CMS 2027 Medicare fact sheet)
+        const SSI_FBR_INDIVIDUAL = 1029;
+        const SSI_FBR_COUPLE = 1544;
         const RESOURCE_LIMIT_INDIVIDUAL = 2000;
         const RESOURCE_LIMIT_COUPLE = 3000;
         const GENERAL_EXCLUSION = 20;
-        const EARNED_EXCLUSION = 85;
-        const STUDENT_EARNED_MAX_MONTH = 2290; // approximate 2026
+        const EARNED_EXCLUSION = 65; // plus the $20 general exclusion when it is not used on unearned income
+        const STUDENT_EARNED_MAX_MONTH = 2500; // 2027 student earned income exclusion, monthly limit
 
-        // Rough bend points for PIA (2026 estimates)
-        const BEND_POINT_1 = 1174;
-        const BEND_POINT_2 = 7078;
+        // PIA bend points for workers who become eligible in 2027
+        const BEND_POINT_1 = 1340;
+        const BEND_POINT_2 = 8077;
+        const MAX_AT_FRA_2027 = 4188;
+        const PART_B_PREMIUM_2027 = "$209.40";
+
+        function computePIA(aime) {
+            let pia = 0.9 * Math.min(aime, BEND_POINT_1);
+            pia += 0.32 * Math.min(Math.max(0, aime - BEND_POINT_1), BEND_POINT_2 - BEND_POINT_1);
+            pia += 0.15 * Math.max(0, aime - BEND_POINT_2);
+            return Math.floor(pia * 10) / 10; // SSA rounds the PIA down to the next lower dime
+        }
+
+        function setBar(id, label, value) {
+            const bar = document.getElementById(id);
+            const pct = Math.max(0, Math.min(100, value / MAX_AT_FRA_2027 * 100));
+            bar.style.height = pct + "%";
+            bar.textContent = label + ": $" + Math.round(value);
+        }
 
         function calculateBenefits() {
             const age = parseInt(document.getElementById('age').value) || 0;
             const earned = parseFloat(document.getElementById('earned-income').value) || 0;
             const unearned = parseFloat(document.getElementById('unearned-income').value) || 0;
             const resources = parseFloat(document.getElementById('resources').value) || 0;
-            const workYears = parseInt(document.getElementById('work-years').value) || 0;
+            const workYearsRaw = document.getElementById('work-years').value;
+            const workYears = parseInt(workYearsRaw) || 0;
+            const avgEarningsRaw = document.getElementById('avg-earnings').value;
+            const avgEarnings = parseFloat(avgEarningsRaw);
+            const hasAvgEarnings = avgEarningsRaw !== '' && !isNaN(avgEarnings) && avgEarnings > 0;
             const disability = document.getElementById('disability').value;
             const marital = document.getElementById('marital').value;
             const visa = document.getElementById('visa').value;
 
             // Show/hide child fields
-            document.getElementById('child-fields').style.display = (age < 18) ? 'block' : 'none';
+            document.getElementById('child-fields').style.display = (age > 0 && age < 18) ? 'block' : 'none';
 
             let ssi = 0;
             let ssdi = "Not eligible";
             let retirement = "Not eligible";
             let medicare = "Not eligible";
+            let ssiBar = 0, ssdiBar = 0, retBar = 0;
 
             // === SSI Calculation ===
             if (age >= 65 || disability === 'yes') {
@@ -419,19 +447,21 @@
                 } else if (visa === 'other') {
                     ssi = "Limited eligibility for non-qualified aliens";
                 } else {
-                    let countableUnearned = Math.max(0, unearned - GENERAL_EXCLUSION);
-                    let countableEarned = Math.max(0, (earned - EARNED_EXCLUSION) / 2);
+                    // The $20 general exclusion applies to unearned income first; any unused part applies to earned income.
+                    const generalForUnearned = Math.min(GENERAL_EXCLUSION, unearned);
+                    const generalLeft = GENERAL_EXCLUSION - generalForUnearned;
+                    let countableUnearned = Math.max(0, unearned - generalForUnearned);
+                    let countableEarned = Math.max(0, earned - generalLeft - EARNED_EXCLUSION) / 2;
 
                     // Child deeming (simplified)
                     let deemed = 0;
-                    if (age < 18) {
-                        const parents = document.getElementById('parents').value;
+                    if (age > 0 && age < 18) {
                         const parentEarned = parseFloat(document.getElementById('parent-earned').value) || 0;
                         const parentUnearned = parseFloat(document.getElementById('parent-unearned').value) || 0;
                         const siblings = parseInt(document.getElementById('siblings').value) || 0;
 
                         // Very simplified deeming logic
-                        const allocation = 943 + 20 + 65; // rough parent exclusion
+                        const allocation = SSI_FBR_INDIVIDUAL + 20 + 65; // rough parent exclusion
                         deemed = Math.max(0, (parentEarned - allocation) / 2 + parentUnearned - GENERAL_EXCLUSION);
                         deemed /= (siblings + 1); // allocate across children
                     }
@@ -439,42 +469,58 @@
                     let totalCountable = countableUnearned + countableEarned + deemed;
                     ssi = Math.max(0, (marital === 'married' ? SSI_FBR_COUPLE : SSI_FBR_INDIVIDUAL) - totalCountable);
                     ssi = Math.round(ssi * 100) / 100;
+                    ssiBar = ssi;
                 }
             }
 
-            // === SSDI rough estimate ===
-            if (disability === 'yes' && workYears >= 5) {
-                ssdi = "~$" + Math.round(800 + workYears * 40) + "/month (average)";
+            // === Retirement / SSDI estimate from earnings ===
+            // AIME approximation: average yearly earnings spread over SSA's 35-year averaging period.
+            let pia = null;
+            if (hasAvgEarnings && workYears > 0) {
+                const aime = avgEarnings * Math.min(workYears, 35) / (35 * 12);
+                pia = Math.min(computePIA(aime), MAX_AT_FRA_2027);
             }
 
-            // === Retirement rough estimate ===
+            if (disability === 'yes' && workYears >= 5) {
+                if (pia === null) {
+                    ssdi = "Enter your average yearly earnings to estimate";
+                } else {
+                    ssdi = "~$" + pia.toFixed(2) + "/month (rough estimate)";
+                    ssdiBar = pia;
+                }
+            }
+
             if (age >= 62 && workYears >= 10) {
-                // Very rough AIME/PIA
-                const aime = 3000 + workYears * 100; // placeholder
-                let pia = 0.9 * Math.min(aime, BEND_POINT_1);
-                pia += 0.32 * Math.min(Math.max(0, aime - BEND_POINT_1), BEND_POINT_2 - BEND_POINT_1);
-                pia += 0.15 * Math.max(0, aime - BEND_POINT_2);
-                pia = Math.round(pia);
-                retirement = "$" + pia + "/month at FRA";
-                if (age < 67) retirement += " (reduced if claimed early)";
+                if (pia === null) {
+                    retirement = "Enter your average yearly earnings to estimate";
+                } else {
+                    retirement = "~$" + pia.toFixed(2) + "/month at FRA (rough estimate)";
+                    if (age < 67) retirement += "; less if claimed before FRA";
+                    retBar = pia;
+                }
+            } else if (age >= 62 && workYearsRaw !== '' && workYears < 10) {
+                retirement = "Usually needs 40 work credits (about 10 years of work)";
+            } else if (age >= 62) {
+                retirement = "Enter your years of work to estimate";
+            } else if (age > 0 && age < 62) {
+                retirement = "Retirement benefits start at age 62";
             }
 
             // === Medicare ===
             if (age >= 65 || (disability === 'yes' && workYears >= 10)) {
-                medicare = "Part B premium: $185/month (standard)";
+                medicare = "Part B premium: " + PART_B_PREMIUM_2027 + "/month (2027 standard)";
             }
 
             // Update DOM
-            document.getElementById('ssi-result').textContent = typeof ssi === 'number' ? "$" + ssi + " / month" : ssi;
+            document.getElementById('ssi-result').textContent = typeof ssi === 'number' ? "$" + ssi.toFixed(2).replace(/\.00$/, '') + " / month" : ssi;
             document.getElementById('ssdi-result').textContent = ssdi;
             document.getElementById('retirement-result').textContent = retirement;
             document.getElementById('medicare-result').textContent = medicare;
 
             // Update bar chart
-            const maxScale = 4152;
-            document.getElementById('ssi-bar').style.height = (ssi / maxScale * 100) + "%";
-            document.getElementById('ssi-bar').textContent = "SSI: $" + (typeof ssi === 'number' ? ssi : 0);
-            // Add similar for SSDI/retirement if numeric values available
+            setBar('ssi-bar', 'SSI', ssiBar);
+            setBar('ssdi-bar', 'SSDI', ssdiBar);
+            setBar('retirement-bar', 'Retirement', retBar);
         }
 
         function resetForm() {

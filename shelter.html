@@ -10,11 +10,11 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:title" content="Shelter & Support Resources 2026 - Social Security Answers">
     <meta property="og:description" content="Free 2026 resources for shelter (HUD, Red Cross), food (SNAP/WIC), and mental health (988 hotline, SAMHSA). Support for the vulnerable.">
-    <meta property="og:image" content="https://www.ssaanswers.com/images/shelter-og-2026.jpg">
-    <meta property="og:url" content="https://www.ssaanswers.com/shelter.html">
+    <meta property="og:image" content="https://ssaanswers.com/images/shelter-og-2026.jpg">
+    <meta property="og:url" content="https://ssaanswers.com/shelter">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://www.ssaanswers.com/shelter.html">
+    <link rel="canonical" href="https://ssaanswers.com/shelter">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
 
     <header class="banner">
         <div class="banner-content">
-            <h1>Social Security Answers</h1>
+            <h1>Shelter &amp; Support Resources</h1>
             <p class="tagline">Your Guide to Benefits, Simplified <span class="sign">✨ SS Made Easy</span></p>
         </div>
     </header>
@@ -48,19 +48,20 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/news.html">News</a></li>
                 <li><a href="/replacement.html">Card Replacement</a></li>
+                <li><a href="/ssaonline.html">my Social Security Account</a></li>
                 <li><a href="/retirement.html">Retirement</a></li>
                 <li><a href="/medicare.html">Medicare</a></li>
                 <li><a href="/disability.html">Disability</a></li>
                 <li><a href="/survivor.html">Survivor</a></li>
                 <li><a href="/tax.html">Tax</a></li>
+                <li><a href="/ssi.html">SSI</a></li>
+                <li><a href="/calculator.html">Calculator</a></li>
                 <li><a href="/medicaid.html">Medicaid</a></li>
                 <li><a href="/housing.html">Housing</a></li>
                 <li><a href="/faq.html">FAQ</a></li>
                 <li><a href="/fraud.html">Fraud</a></li>
-                <li><a href="/ssi.html">SSI</a></li>
                 <li><a href="/shelter.html" class="active">Shelter</a></li>
                 <li><a href="/about.html">About</a></li>
-                <li><a href="/calculator.html">Calculator</a></li>
             </ul>
         </div>
     </nav>
@@ -77,7 +78,7 @@
             <div class="topic-box">
                 <h3>Finding Shelter</h3>
                 <div class="replacement-steps">
-                    <div class="step"><i class="fas fa-home"></i><h4>National Resources</h4><p>Use HUD’s <a href="https://www.hud.gov/find_shelter" target="_blank">Find Shelter tool</a> for shelters, healthcare, clothing. Contact <a href="https://www.hudexchange.info/programs/coc/" target="_blank">Continuum of Care (CoC)</a> for local homelessness services.</p></div>
+                    <div class="step"><i class="fas fa-home"></i><h4>National Resources</h4><p>Use HUD’s <a href="https://www.hud.gov/findshelter" target="_blank">Find Shelter tool</a> for shelters, healthcare, clothing. Contact <a href="https://www.hudexchange.info/programs/coc/" target="_blank">Continuum of Care (CoC)</a> for local homelessness services.</p></div>
                     <div class="step"><i class="fas fa-map-marker-alt"></i><h4>Local Assistance</h4><p>Call 2-1-1 (24/7) for shelters/food: <a href="https://www.211.org/" target="_blank">211.org</a>. Red Cross shelters (disasters): <a href="https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html" target="_blank">RedCross.org</a>.</p></div>
                     <div class="step"><i class="fas fa-clipboard-list"></i><h4>Eligibility</h4><p>Red Cross: Name/address only. HUD SSP: Noncitizens (migrants) within 45 days of DHS release get shelter/rental aid. CoC prioritizes based on health/homelessness duration.</p></div>
                 </div>
@@ -110,7 +111,7 @@
             <div class="topic-box" style="text-align:center;">
                 <h3>Take Action Now</h3>
                 <p>
-                    <a href="https://www.hud.gov/find_shelter" target="_blank" class="cta-button">HUD Find Shelter</a>
+                    <a href="https://www.hud.gov/findshelter" target="_blank" class="cta-button">HUD Find Shelter</a>
                     <a href="https://www.211.org/" target="_blank" class="cta-button">Call 2-1-1</a>
                     <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" class="cta-button">Find Food Bank</a>
                 </p>
@@ -240,7 +241,7 @@
                 setTimeout(() => {
                     let response = 'I’m here to help! Call 2-1-1 or visit a local resource for assistance.';
                     if (message.toLowerCase().includes('shelter')) {
-                        response = 'Check HUD’s Find Shelter tool at https://www.hud.gov/find_shelter or call 2-1-1 for local options.';
+                        response = 'Check HUD’s Find Shelter tool at https://www.hud.gov/findshelter or call 2-1-1 for local options.';
                     } else if (message.toLowerCase().includes('food') || message.toLowerCase().includes('snap')) {
                         response = 'Visit https://www.feedingamerica.org/find-your-local-foodbank or apply for SNAP at https://www.fns.usda.gov/snap.';
                     } else if (message.toLowerCase().includes('mental health') || message.toLowerCase().includes('hotline')) {

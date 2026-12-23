@@ -2,7 +2,12 @@
   publish = "."
   functions = "functions"
 
+# Unknown paths return the custom 404 page with a real 404 status.
+# (Previously "/* -> /index.html 200" served the homepage for every missing URL,
+# including /favicon.ico and missing /images/* files.)
+# Existing files and Netlify's pretty URLs (/replacement -> replacement.html) are
+# matched before this rule, so normal pages keep working.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404

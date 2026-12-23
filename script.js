@@ -206,9 +206,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function getBotResponse(message) {
-            if (message.includes("replace") || message.includes("card")) return "Use My SSA online if 18+ with a U.S. address, or mail Form SS-5 with ID. <a href='https://www.ssa.gov/ssnumber/' target='_blank'>Start here</a>.";
+            if (message.includes("replace") || message.includes("card")) return "Start your replacement card request online at SSA.gov. Eligible U.S. citizens age 18 or older in all 50 states and DC can finish online; others are told how to finish at an office. <a href='https://www.ssa.gov/ssnumber/' target='_blank'>Start here</a>.";
             if (message.includes("retirement") && message.includes("start")) return "Start at 62 (reduced), FRA (66-67) for full, or 70 for max benefits. <a href='https://www.ssa.gov/benefits/retirement/planner/ageincrease.html' target='_blank'>Learn more</a>.";
-            if (message.includes("ssdi") || message.includes("ssi") || message.includes("difference")) return "SSDI is for workers with credits (avg $1,500/month). SSI is for low-income, up to $943/month (2025). <a href='https://www.ssa.gov/benefits/disability/' target='_blank'>More info</a>.";
+            if (message.includes("ssdi") || message.includes("ssi") || message.includes("difference")) return "SSDI is for workers with credits (avg about $1,701/month in 2027). SSI is for low-income, up to $1,029/month (2027). <a href='https://www.ssa.gov/benefits/disability/' target='_blank'>More info</a>.";
             if (message.includes("fraud") || message.includes("report")) return "Report to SSA OIG at 1-800-269-0271 or online. <a href='https://oig.ssa.gov/report' target='_blank'>Report here</a>.";
             if (message.includes("full retirement age") || message.includes("fra")) return "FRA is 66-67 based on birth year. <a href='https://www.ssa.gov/benefits/retirement/planner/ageincrease.html' target='_blank'>Details</a>.";
             return "I’m not sure! Try a specific question or visit <a href='https://www.ssa.gov' target='_blank'>SSA.gov</a>.";
