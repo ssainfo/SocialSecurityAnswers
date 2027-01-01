@@ -1,0 +1,313 @@
+/* modern.css – shared modern layout for Social Security Answers.
+   Loaded after each page's own styles so it can unify the look.
+   Layout only: no page content is changed by this file. */
+
+:root {
+    --m-primary: #004d99;
+    --m-primary-dark: #00305f;
+    --m-accent: #00a651;
+    --m-ink: #1e293b;
+    --m-muted: #52607a;
+    --m-line: #e3e9f2;
+    --m-surface: #ffffff;
+    --m-bg: #f5f7fb;
+    --m-soft: #f1f5fb;
+    --m-radius: 16px;
+    --m-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+    background: var(--m-bg) !important;
+    color: var(--m-ink);
+    overflow-x: clip;
+}
+img, video, svg, canvas { max-width: 100%; }
+iframe { max-width: 100%; }
+
+/* ---------- Shared site header ---------- */
+.ssa-header {
+    background: var(--m-surface);
+    border-bottom: 1px solid var(--m-line);
+    position: relative;
+    z-index: 50;
+}
+.ssa-header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.6rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.ssa-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none !important;
+    color: var(--m-primary-dark) !important;
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    min-height: 44px;
+}
+.ssa-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #004d99, #0a6fd1);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex: none;
+}
+.ssa-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.15rem 0.2rem;
+}
+.ssa-nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    color: #243b5a !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+.ssa-nav-list a:hover { background: var(--m-soft); color: var(--m-primary) !important; }
+.ssa-nav-list a[aria-current="page"] { background: var(--m-primary); color: #fff !important; }
+.ssa-menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--m-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--m-primary-dark);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ssa-menu-toggle .ssa-bars,
+.ssa-menu-toggle .ssa-bars::before,
+.ssa-menu-toggle .ssa-bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    position: relative;
+}
+.ssa-menu-toggle .ssa-bars::before,
+.ssa-menu-toggle .ssa-bars::after { content: ""; position: absolute; left: 0; }
+.ssa-menu-toggle .ssa-bars::before { top: -6px; }
+.ssa-menu-toggle .ssa-bars::after { top: 6px; }
+
+.ssa-header a:focus-visible,
+.ssa-menu-toggle:focus-visible,
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Old boxed / pill menus are replaced by the shared header (only once it is built). */
+/* The old menus are collapsed, but the <nav> element itself stays rendered,
+   because AdSense auto ads sometimes place an ad unit inside it. */
+html.ssa-modern body > nav,
+html.ssa-modern nav.main-nav,
+html.ssa-modern nav.nav {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+}
+html.ssa-modern body > nav > a,
+html.ssa-modern nav .nav-box,
+html.ssa-modern nav .nav-inner,
+html.ssa-modern nav .nav-list,
+html.ssa-modern nav .hamburger { display: none !important; }
+
+
+@media (max-width: 1023px) {
+    .ssa-menu-toggle { display: inline-flex; }
+    .ssa-nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: #fff;
+        border-bottom: 1px solid var(--m-line);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        padding: 0.6rem 1rem 1rem;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .ssa-header.is-open .ssa-nav { display: block; }
+    .ssa-nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.3rem;
+    }
+    .ssa-nav-list a {
+        white-space: normal;
+        min-height: 44px;
+        border-radius: 10px;
+        background: var(--m-soft);
+    }
+    .ssa-nav-list a[aria-current="page"] { background: var(--m-primary); }
+}
+@media (min-width: 1024px) {
+    .ssa-header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding-top: 0.55rem;
+        padding-bottom: 0.45rem;
+    }
+    .ssa-nav-list { justify-content: center; }
+}
+.ssa-toprow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+@media (min-width: 1024px) {
+    .ssa-toprow { justify-content: center; }
+}
+
+/* Page widgets that were slightly wider than a phone screen */
+body .medicaid-cta, body .housing-cta, body .broker-item, body .cta-container { max-width: 100%; }
+
+
+/* ---------- Page title banners ---------- */
+body .banner,
+body .welcome-banner {
+    background: linear-gradient(135deg, #003f80 0%, #004d99 55%, #0a5fb4 100%) !important;
+    padding: 2.2rem 1.1rem !important;
+}
+body .banner h1,
+body .welcome-banner h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.6rem) !important;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+body .banner .tagline,
+body .welcome-banner .tagline { font-size: 1.1rem !important; opacity: 0.95; }
+body .banner .logo-svg { width: 200px !important; height: auto; margin-bottom: 0.4rem; }
+body .banner svg[width="360"] { width: 200px !important; height: auto; }
+
+/* ---------- Content cards ---------- */
+body .topic-box {
+    background: var(--m-surface) !important;
+    border: 1px solid var(--m-line) !important;
+    border-radius: var(--m-radius) !important;
+    box-shadow: var(--m-shadow) !important;
+    padding: clamp(1.1rem, 3vw, 1.8rem) !important;
+    transform: none !important;
+}
+body .topic-box:hover { transform: none !important; box-shadow: var(--m-shadow) !important; }
+/* Keep intentionally colored feature boxes readable */
+body .topic-box[style*="linear-gradient"] { border-color: transparent !important; }
+
+body .help-card,
+body .example-card,
+body .news-card,
+body .step,
+body .example {
+    border-radius: 12px !important;
+    border-color: var(--m-line) !important;
+    box-shadow: none !important;
+}
+body .option-card {
+    border-width: 1px !important;
+    border-radius: var(--m-radius) !important;
+    box-shadow: var(--m-shadow) !important;
+}
+body .alert {
+    border-radius: 12px !important;
+}
+
+/* Language switcher blocks: lighter, less bulky */
+body div[style*="background:#f0f9ff"] {
+    background: transparent !important;
+    padding: 0.4rem !important;
+}
+
+/* ---------- Tables: scroll inside their own box on small screens ---------- */
+.ssa-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.ssa-table-scroll > table { margin-top: 0.6rem; margin-bottom: 0.6rem; }
+
+/* ---------- Ads ----------
+   AdSense auto ads sometimes place an unfilled unit (a blank reserved block,
+   often 280px tall) inside the menu area. Collapse only units Google has
+   marked unfilled; filled ads and all ad code stay as they are. */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
+/* ---------- Footer ---------- */
+body footer {
+    background: #eef2f8 !important;
+    border-top: 1px solid var(--m-line) !important;
+    color: #475569;
+}
+
+@media (max-width: 600px) {
+    body .banner, body .welcome-banner { padding: 1.6rem 1rem !important; }
+    body .content, body .content-section { padding-left: 0.9rem !important; padding-right: 0.9rem !important; }
+}
+
+/* Pulsing CTA buttons briefly grew past the screen edge on phones */
+body .cta-container { overflow-x: clip; }
+
+/* Tax pages pin the translate widget to the top-right corner, where the new header sits. Put it back in the page flow. */
+html.ssa-modern #google_translate_element {
+    position: static !important;
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto !important;
+}
+
+/* Language buttons that wrapped onto each other on phones */
+body div[style*="background:#f0f9ff"] a {
+    display: inline-block;
+    margin: 4px !important;
+}
+
+.ssa-dark-toggle {
+    min-height: 40px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--m-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--m-primary-dark);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
