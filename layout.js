@@ -39,7 +39,7 @@
         var brand = document.createElement("a");
         brand.className = "ssa-brand";
         brand.href = "/";
-        brand.innerHTML = '<span class="ssa-brand-mark" aria-hidden="true">SSA</span><span>Social Security Answers</span>';
+        brand.innerHTML = '<img class="ssa-brand-logo" src="/images/ssa-answers-modern-logo.png" alt="Social Security Answers" width="720" height="170">';
 
         var toggle = document.createElement("button");
         toggle.type = "button";
@@ -121,6 +121,18 @@
 
         document.documentElement.classList.add("ssa-modern");
 
+        // Desktop menu: keep one line when it fits; if a page's extra links make it
+        // too wide, allow wrapping instead of pushing the page sideways.
+        var fitMenu = function () {
+            if (window.innerWidth < 1024) { nav.classList.remove("ssa-nav-wrap"); return; }
+            nav.classList.remove("ssa-nav-wrap");
+            var list = nav.querySelector(".ssa-nav-list");
+            if (list && list.scrollWidth > nav.clientWidth + 1) nav.classList.add("ssa-nav-wrap");
+        };
+        fitMenu();
+        window.addEventListener("resize", fitMenu);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMenu);
+
         // Let wide tables scroll inside their own container instead of widening the page.
         document.querySelectorAll("table").forEach(function (t) {
             if (t.parentElement && t.parentElement.classList.contains("ssa-table-scroll")) return;
@@ -131,6 +143,121 @@
         });
     }
 
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-    else build();
+
+    /* ---------- Six design extras: table of contents + fuller footer ---------- */
+    var TOC_PAGES = {
+        "/disability": 1, "/medicare": 1, "/survivor": 1, "/retirement": 1, "/tax": 1,
+        "/ssi": 1, "/replacement": 1, "/faq": 1, "/ssaonline": 1, "/fraud": 1,
+        "/medicaid": 1, "/housing": 1, "/shelter": 1
+    };
+    var TOC_SKIP = /support us|share this|chat assistant|chatbot|get started|need (more )?help|ready to|start your|take action|need help/i;
+
+    function slug(text) {
+        return "section-" + text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+    }
+
+    function buildToc() {
+        var here = norm(location.pathname);
+        if (!TOC_PAGES[here] || document.querySelector(".ssa-toc")) return;
+        var heads = Array.prototype.slice.call(document.querySelectorAll("h2, h3"));
+        var items = [];
+        heads.forEach(function (h) {
+            if (h.closest(".ssa-header, footer, .ssa-toc, .ssa-footer-extra")) return;
+            if (h.offsetParent === null && getComputedStyle(h).display === "none") return;
+            var text = (h.textContent || "").replace(/\s+/g, " ").trim();
+            if (!text) return;
+            items.push({ h: h, text: text, level: h.tagName });
+        });
+        // The guide title is the first h2; sections are the headings after it.
+        var titleIdx = -1;
+        for (var i = 0; i < items.length; i++) { if (items[i].level === "H2") { titleIdx = i; break; } }
+        if (titleIdx < 0) return;
+        var title = items[titleIdx].h;
+        var sections = items.slice(titleIdx + 1).filter(function (it) { return !TOC_SKIP.test(it.text); });
+        // Pages built from h2 sections (e.g. my Social Security account) use those h2s.
+        if (sections.filter(function (it) { return it.level === "H3"; }).length >= 4) {
+            sections = sections.filter(function (it) { return it.level === "H3"; });
+        }
+        if (sections.length < 4) return;
+        if (sections.length > 12) sections = sections.slice(0, 12);
+
+        var nav = document.createElement("nav");
+        nav.className = "ssa-toc";
+        nav.setAttribute("aria-label", "On this page");
+        var label = document.createElement("p");
+        label.className = "ssa-toc-title";
+        label.textContent = "On this page";
+        var ol = document.createElement("ol");
+        sections.forEach(function (it) {
+            var h = it.h;
+            if (!h.id) {
+                var base = slug(it.text), id = base, n = 2;
+                while (document.getElementById(id)) { id = base + "-" + (n++); }
+                h.id = id;
+            }
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.href = "#" + h.id;
+            a.textContent = it.text.replace(/^[\u2713\u2714\s]+/, "");
+            li.appendChild(a);
+            ol.appendChild(li);
+        });
+        nav.appendChild(label);
+        nav.appendChild(ol);
+        title.parentNode.insertBefore(nav, title.nextSibling);
+    }
+
+    function buildFooter() {
+        if (document.querySelector(".ssa-footer-extra")) return;
+        var box = document.createElement("div");
+        box.className = "ssa-footer-extra";
+        box.innerHTML =
+            '<div class="ssa-footer-grid">' +
+              '<div class="ssa-footer-col ssa-footer-brand">' +
+                '<img src="/images/ssa-answers-modern-logo.png" alt="Social Security Answers" width="720" height="170" loading="lazy">' +
+                '<p>Free, plain-language guides to U.S. Social Security, Medicare, SSI, and SSDI.</p>' +
+              '</div>' +
+              '<div class="ssa-footer-col"><p class="ssa-footer-head">Popular guides</p><ul>' +
+                '<li><a href="/replacement.html">Social Security Card Replacement</a></li>' +
+                '<li><a href="/retirement.html">Retirement Benefits</a></li>' +
+                '<li><a href="/ssi.html">SSI</a></li>' +
+                '<li><a href="/disability.html">Disability (SSDI)</a></li>' +
+                '<li><a href="/medicare.html">Medicare</a></li>' +
+                '<li><a href="/survivor.html">Survivor Benefits</a></li>' +
+                '<li><a href="/calculator.html">Benefits Calculator</a></li>' +
+                '<li><a href="/faq.html">FAQ</a></li>' +
+              '</ul></div>' +
+              '<div class="ssa-footer-col"><p class="ssa-footer-head">Languages</p><ul>' +
+                '<li><a href="/" lang="en">English</a></li>' +
+                '<li><a href="/index-es.html" lang="es">Espa\u00f1ol</a></li>' +
+                '<li><a href="/index-zh.html" lang="zh">\u4e2d\u6587</a></li>' +
+                '<li><a href="/index-hi.html" lang="hi">\u0939\u093f\u0928\u094d\u0926\u0940</a></li>' +
+              '</ul></div>' +
+              '<div class="ssa-footer-col"><p class="ssa-footer-head">More</p><ul>' +
+                '<li><a href="/news.html">News &amp; 2027 Updates</a></li>' +
+                '<li><a href="/ssaonline.html">my Social Security Account</a></li>' +
+                '<li><a href="/tax.html">Social Security &amp; Taxes</a></li>' +
+                '<li><a href="/about.html">About</a></li>' +
+              '</ul></div>' +
+            '</div>' +
+            '<p class="ssa-footer-note">Social Security Answers is an independent website and is not affiliated with, endorsed by, or connected to the Social Security Administration (SSA) or any government agency.</p>';
+        var footer = document.querySelector("body > footer") || document.querySelector("footer");
+        if (footer) {
+            footer.classList.add("ssa-has-extra");
+            footer.insertBefore(box, footer.firstChild);
+        } else {
+            var f = document.createElement("footer");
+            f.className = "ssa-has-extra";
+            f.appendChild(box);
+            document.body.appendChild(f);
+        }
+    }
+
+    function extras() {
+        try { buildToc(); } catch (e) {}
+        try { buildFooter(); } catch (e) {}
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { build(); extras(); });
+    else { build(); extras(); }
 })();
