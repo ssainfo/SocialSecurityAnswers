@@ -265,6 +265,15 @@
         try { buildFooter(); } catch (e) {}
     }
 
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { build(); extras(); });
-    else { build(); extras(); }
+    function loadChat() {
+        if (document.querySelector("script[data-ssa-chat]")) return;
+        var s = document.createElement("script");
+        s.src = "/chatbot.js";
+        s.defer = true;
+        s.setAttribute("data-ssa-chat", "");
+        document.head.appendChild(s);
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { build(); extras(); loadChat(); });
+    else { build(); extras(); loadChat(); }
 })();
