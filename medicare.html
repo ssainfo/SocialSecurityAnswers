@@ -434,7 +434,6 @@
 
     <!-- Floating Buttons -->
     <button id="support-fab" class="fab" aria-label="Support Us"><i class="fas fa-heart"></i></button>
-    <button id="chatbot-fab" class="fab" aria-label="Open Chatbot"><i class="fas fa-comment-dots"></i></button>
     <button id="share-fab" class="fab" aria-label="Share"><i class="fas fa-share-alt"></i></button>
     <button id="dark-toggle" class="fab" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
 
@@ -470,30 +469,6 @@
         </div>
     </div>
 
-    <!-- Medicare Chatbot -->
-    <div id="chatbot-panel" class="panel">
-        <div style="background:var(--primary);color:white;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;">
-            <h3>Medicare Chat Assistant <small style="font-size:0.8rem;opacity:0.8;">(translates with page language)</small></h3>
-            <button onclick="closePanel('chatbot-panel')" style="background:none;border:none;color:white;font-size:1.8rem;cursor:pointer;">×</button>
-        </div>
-        <div id="chatbot-messages" style="padding:16px;background:#f9f9f9;overflow-y:auto;flex:1;"></div>
-        <div style="padding:12px;border-top:1px solid #ddd;background:white;display:flex;flex-wrap:wrap;gap:8px;">
-            <select id="suggested-questions" style="flex:1 1 100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:1rem;">
-                <option value="">Pick a question...</option>
-                <option value="How do I pay Medicare premiums?">How do I pay Medicare premiums?</option>
-                <option value="What is IRMAA 2027?">What is IRMAA 2027?</option>
-                <option value="Medicare Advantage vs Original">Medicare Advantage vs Original</option>
-                <option value="When does Part D cap apply?">When does Part D cap apply?</option>
-            </select>
-            <input type="text" id="chatbot-input" placeholder="Ask about Medicare..." style="flex:1 1 100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:1rem;">
-            <button id="chatbot-send" style="background:var(--primary);color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:1rem;"><i class="fas fa-paper-plane"></i></button>
-        </div>
-        <div style="padding:10px;background:#f1f1f1;text-align:center;">
-            <button id="chatbot-save" style="background:var(--primary);color:white;border:none;padding:8px 16px;margin:0 6px;border-radius:6px;cursor:pointer;">Save Chat</button>
-            <button id="chatbot-reset" style="background:var(--primary);color:white;border:none;padding:8px 16px;margin:0 6px;border-radius:6px;cursor:pointer;">Reset Chat</button>
-            <button onclick="window.open('https://www.reddit.com/r/socialsecurity/','_blank')" style="background:#FF4500;color:white;border:none;padding:8px 16px;margin:0 6px;border-radius:6px;cursor:pointer;">Ask on Reddit →</button>
-        </div>
-    </div>
 
     <script>
         // Dark Mode, Hamburger, Accordion, Panels, Copy Link – identical to previous pages
@@ -529,87 +504,11 @@
         function openPanel(id) { document.getElementById(id).classList.add('active'); }
         function closePanel(id) { document.getElementById(id).classList.remove('active'); }
         document.getElementById('support-fab').addEventListener('click', () => openPanel('support-panel'));
-        document.getElementById('chatbot-fab').addEventListener('click', () => openPanel('chatbot-panel'));
         document.getElementById('share-fab').addEventListener('click', () => openPanel('share-panel'));
 
         function copyLink() {
             navigator.clipboard.writeText('https://ssaanswers.com/medicare.html').then(() => alert('✔ Link copied to clipboard!'));
         }
-
-        // Medicare-specific Chatbot
-        const ssaFaqs = [
-            { keywords: ["premium", "pay"], answer: "Most people have premiums automatically deducted from Social Security. You can also set up direct pay or bank draft." },
-            { keywords: ["irmaa"], answer: "High-income earners pay extra on Part B/D based on MAGI from your 2025 tax return. Use Form SSA-44 to appeal if income dropped." },
-            { keywords: ["advantage", "original"], answer: "Advantage = lower premiums + extras but network restrictions. Original + Medigap = more flexibility." },
-            { keywords: ["part d", "cap"], answer: "In 2027 the Part D out-of-pocket maximum is $2,400 – after that you pay nothing for covered drugs." }
-        ];
-
-        const messages = document.getElementById('chatbot-messages');
-        const input = document.getElementById('chatbot-input');
-        const sendBtn = document.getElementById('chatbot-send');
-        const suggested = document.getElementById('suggested-questions');
-        const saveBtn = document.getElementById('chatbot-save');
-        const resetBtn = document.getElementById('chatbot-reset');
-
-        function addMessage(sender, text) {
-            const p = document.createElement('p');
-            p.style.margin = '8px 0';
-            p.style.padding = '10px 14px';
-            p.style.borderRadius = '18px';
-            p.style.maxWidth = '85%';
-            p.style.wordWrap = 'break-word';
-            if (sender === 'user') {
-                p.style.background = '#e3f2fd';
-                p.style.marginLeft = 'auto';
-            } else {
-                p.style.background = 'var(--primary)';
-                p.style.color = 'white';
-            }
-            p.innerHTML = `<strong>${sender === 'user' ? 'You' : 'Bot'}:</strong> ${text}`;
-            messages.appendChild(p);
-            messages.scrollTop = messages.scrollHeight;
-        }
-
-        function sendMessage() {
-            const msg = input.value.trim();
-            if (!msg) return;
-            addMessage('user', msg);
-            input.value = '';
-            setTimeout(() => {
-                let reply = "I'm here to help with Medicare questions! The whole page translates to your selected language via the top bar. Always double-check at Medicare.gov.";
-                const lowerMsg = msg.toLowerCase();
-                for (let faq of ssaFaqs) {
-                    if (faq.keywords.some(kw => lowerMsg.includes(kw))) {
-                        reply = faq.answer;
-                        break;
-                    }
-                }
-                addMessage('bot', reply);
-            }, 600);
-        }
-
-        sendBtn.addEventListener('click', sendMessage);
-        input.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
-        suggested.addEventListener('change', () => {
-            if (suggested.value) {
-                input.value = suggested.value;
-                suggested.value = '';
-                sendMessage();
-            }
-        });
-        resetBtn.addEventListener('click', () => { messages.innerHTML = ''; });
-        saveBtn.addEventListener('click', () => {
-            const chatText = Array.from(messages.children).map(p => p.textContent).join('\n\n');
-            const blob = new Blob([chatText], { type: 'text/plain' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'ssa-medicare-chat.txt';
-            a.click();
-        });
-
-        window.addEventListener('load', () => {
-            addMessage('bot', 'Hi! Ask me about Medicare premiums, IRMAA, Part D cap, enrollment, or Advantage vs Original. The page now supports 11 languages!');
-        });
 
         // Scroll animations & Back to top
         const observer = new IntersectionObserver((entries) => {

@@ -7,7 +7,7 @@
     <!-- SEO ULTRA OPTIMIZADO PARA LATINOS 2026 -->
     <title>Cómo Reemplazar tu Tarjeta de Seguro Social o Pedir tu Primer SSN</title>
     <meta name="description" content="Cómo reemplazar tu tarjeta de Seguro Social o solicitar tu primer SSN, en español. Documentos para inmigrantes: I-94, I-797, EAD (I-766), Green Card (I-551) y pasaporte. Guía gratis.">
-    <meta name="keywords" content="reemplazar tarjeta SSN 2026, primer SSN inmigrante, tarjeta de seguro social México, SSN H1B, SSN F1 estudiante, SSN EAD I-766, I-94 SSN, I-551 Green Card SSN, reemplazar SSN gratis, cita ICON SSA, documentos SSN latino, I-797 SSN, seguro social venezolanos, SSN Colombia, SSN Perú">
+    <meta name="keywords" content="reemplazar tarjeta SSN 2027, primer SSN inmigrante, tarjeta de seguro social México, SSN H1B, SSN F1 estudiante, SSN EAD I-766, I-94 SSN, I-551 Green Card SSN, reemplazar SSN gratis, cita ICON SSA, documentos SSN latino, I-797 SSN, seguro social venezolanos, SSN Colombia, SSN Perú">
     
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="SSA Insights Team – Asesores Certificados para Inmigrantes Latinos">
@@ -87,7 +87,7 @@
                 <text x="88" y="39" font-family="'Catamaran', sans-serif" font-size="39" font-weight="700" fill="#ffffff" letter-spacing="-1.5px">SSA</text>
                 <text x="88" y="64" font-family="'Catamaran', sans-serif" font-size="19.5" font-weight="600" fill="#f1f5f9" letter-spacing="4px">ANSWERS</text>
             </svg>
-            <h1 style="font-size:clamp(2.2rem,6vw,3.2rem);margin:0;color:white;line-height:1.1;">Reemplazar Tarjeta SSN o Primer SSN 2026</h1>
+            <h1 style="font-size:clamp(2.2rem,6vw,3.2rem);margin:0;color:white;line-height:1.1;">Reemplazar Tarjeta SSN o Primer SSN 2027</h1>
             <p style="font-size:1.4rem;margin:0.5rem 0 1.5rem;color:#fff;">Guía completa para latinos • Documentos reales (I-94, I-797, EAD I-766, Green Card I-551) • Historias reales</p>
         </div>
     </header>
@@ -176,7 +176,7 @@
 
         <!-- LIMITS -->
         <div class="topic-box" style="text-align:center;">
-            <h4>Límites de Reemplazo 2026</h4>
+            <h4>Límites de Reemplazo 2027</h4>
             <div style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin:2rem 0;">
                 <div style="text-align:center;">
                     <div class="limit-circle" style="background:conic-gradient(#00a651 0% 30%, #004d99 30% 100%);">3/año</div>
@@ -269,22 +269,9 @@
 
     <!-- Floating Buttons -->
     <button id="support-fab" class="fab" aria-label="Apóyanos"><i class="fas fa-heart"></i></button>
-    <button id="chatbot-fab" class="fab" aria-label="Abrir Chatbot"><i class="fas fa-comment-dots"></i></button>
     <button id="share-fab" class="fab" aria-label="Compartir"><i class="fas fa-share-alt"></i></button>
     <button id="dark-toggle" class="fab" aria-label="Modo Oscuro"><i class="fas fa-moon"></i></button>
 
-    <!-- Chatbot Panel (Spanish) -->
-    <div id="chatbot-panel" class="panel">
-        <div style="background:#00a651;color:white;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;">
-            <h3>Chatbot SSA en Español</h3>
-            <button onclick="closePanel('chatbot-panel')" style="background:none;border:none;color:white;font-size:1.8rem;cursor:pointer;">×</button>
-        </div>
-        <div id="chatbot-messages" style="padding:16px;background:#f9f9f9;overflow-y:auto;flex:1;"></div>
-        <div style="padding:12px;border-top:1px solid #ddd;background:white;display:flex;flex-wrap:wrap;gap:8px;">
-            <input type="text" id="chatbot-input" placeholder="Pregunta sobre I-94, EAD, I-551, SSN..." style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;">
-            <button id="chatbot-send" style="background:#00a651;color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;">Enviar</button>
-        </div>
-    </div>
 
     <script>
         // Dark Mode, Hamburger, Accordion, Panels
@@ -326,47 +313,8 @@
         function openPanel(id) { document.getElementById(id).classList.add('active'); }
         function closePanel(id) { document.getElementById(id).classList.remove('active'); }
         document.getElementById('support-fab').addEventListener('click', () => openPanel('support-panel'));
-        document.getElementById('chatbot-fab').addEventListener('click', () => openPanel('chatbot-panel'));
         document.getElementById('share-fab').addEventListener('click', () => openPanel('share-panel'));
 
-        // Chatbot (simple Spanish version)
-        const messages = document.getElementById('chatbot-messages');
-        const input = document.getElementById('chatbot-input');
-        const sendBtn = document.getElementById('chatbot-send');
-        function addMessage(sender, text) {
-            const p = document.createElement('p');
-            p.style.margin = '8px 0';
-            p.style.padding = '10px 14px';
-            p.style.borderRadius = '18px';
-            p.style.maxWidth = '85%';
-            p.style.wordWrap = 'break-word';
-            if (sender === 'user') {
-                p.style.background = '#e3f2fd';
-                p.style.marginLeft = 'auto';
-            } else {
-                p.style.background = '#00a651';
-                p.style.color = 'white';
-            }
-            p.innerHTML = `<strong>${sender === 'user' ? 'Tú' : 'Bot'}:</strong> ${text}`;
-            messages.appendChild(p);
-            messages.scrollTop = messages.scrollHeight;
-        }
-        function sendMessage() {
-            const msg = input.value.trim();
-            if (!msg) return;
-            addMessage('user', msg);
-            input.value = '';
-            setTimeout(() => {
-                let reply = "¡Hola! ¿Tienes dudas sobre I-94, EAD I-766, I-551, I-797 o tu cita SSA?";
-                addMessage('bot', reply);
-            }, 600);
-        }
-        sendBtn.addEventListener('click', sendMessage);
-        input.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
-
-        window.addEventListener('load', () => {
-            addMessage('bot', '¡Bienvenido! Pregúntame sobre documentos SSN (I-94, I-797, EAD, Green Card) o cualquier visa latina. ¡Todo en español!');
-        });
     </script>
 </body>
 </html>

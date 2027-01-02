@@ -624,7 +624,6 @@
 
     <!-- Floating Action Buttons -->
     <button class="fab" id="support-fab" title="Contact SSA"><i class="fas fa-headset"></i></button>
-    <button class="fab" id="chatbot-fab" title="Chat with Survivor Assistant"><i class="fas fa-robot"></i></button>
     <button class="fab" id="share-fab" title="Share This Guide"><i class="fas fa-share-alt"></i></button>
     <button class="fab" id="dark-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
 
@@ -640,20 +639,6 @@
         </div>
     </div>
 
-    <!-- Chatbot Panel -->
-    <div class="panel" id="chatbot-panel">
-        <div style="padding:1rem;background:var(--primary);color:white;display:flex;justify-content:space-between;align-items:center;">
-            <strong>Survivor Benefits Assistant</strong>
-            <span onclick="closePanel('chatbot-panel')" style="cursor:pointer;font-size:1.5rem;">×</span>
-        </div>
-        <div id="chat-messages" style="flex:1;padding:1rem;overflow-y:auto;background:#f8f9fa;color:#222;">
-            <p><strong>Hello!</strong> Ask me about widow benefits, the $255 lump-sum, reporting a death, or divorced spouse rules.</p>
-        </div>
-        <div style="padding:1rem;border-top:1px solid #ddd;display:flex;gap:8px;">
-            <input id="chat-input" type="text" placeholder="Type your question..." style="flex:1;padding:12px;border-radius:9999px;border:1px solid #ccc;">
-            <button onclick="sendChatMessage()" style="background:var(--accent);color:white;border:none;border-radius:50%;width:50px;height:50px;cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
-        </div>
-    </div>
 
     <!-- Share Panel -->
     <div class="panel" id="share-panel">
@@ -705,44 +690,11 @@
         // FABs
         function initFABs() {
             document.getElementById('support-fab').addEventListener('click', () => openPanel('support-panel'));
-            document.getElementById('chatbot-fab').addEventListener('click', () => openPanel('chatbot-panel'));
             document.getElementById('share-fab').addEventListener('click', () => openPanel('share-panel'));
             document.getElementById('dark-toggle').addEventListener('click', () => {
                 const body = document.body;
                 body.dataset.theme = body.dataset.theme === 'light' ? 'dark' : 'light';
             });
-        }
-
-        // Chatbot demo (survivor-specific)
-        function sendChatMessage() {
-            const input = document.getElementById('chat-input');
-            const messages = document.getElementById('chat-messages');
-            if (!input.value.trim()) return;
-
-            const userMsg = document.createElement('p');
-            userMsg.style.textAlign = 'right';
-            userMsg.style.background = '#e3f2fd';
-            userMsg.style.padding = '8px 12px';
-            userMsg.style.borderRadius = '12px';
-            userMsg.style.margin = '8px 0';
-            userMsg.textContent = input.value;
-            messages.appendChild(userMsg);
-
-            const reply = document.createElement('p');
-            reply.style.background = '#f1f8e9';
-            reply.style.padding = '8px 12px';
-            reply.style.borderRadius = '12px';
-            reply.style.margin = '8px 0';
-            const q = input.value.toLowerCase();
-            if (q.includes('lump') || q.includes('255')) reply.textContent = 'The lump-sum death payment is $255 – apply with Form SSA-8 within 2 years.';
-            else if (q.includes('divorced')) reply.textContent = 'Divorced spouses qualify after 10+ years of marriage and age 60+ (or 50+ if disabled).';
-            else if (q.includes('report') || q.includes('death')) reply.textContent = 'Call 1-800-772-1213 immediately or have the funeral home report it.';
-            else if (q.includes('child')) reply.textContent = 'Children under 18 (or 19 in school) or disabled before 22 can receive 75% benefits.';
-            else reply.textContent = 'Great question! For personalized help, call SSA at 1-800-772-1213 or check your my Social Security account.';
-            messages.appendChild(reply);
-
-            input.value = '';
-            messages.scrollTop = messages.scrollHeight;
         }
 
         window.onload = function() {
