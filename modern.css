@@ -352,8 +352,8 @@ body .option-card .radio {
     height: 46px !important;
     border: 0 !important;
     border-radius: 12px !important;
-    background: #e8f1fb !important;
-    color: var(--m-primary);
+    background: #0b4f9c !important;
+    color: #ffffff;
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -383,13 +383,16 @@ body .option-card[href*="medicare.html"] .radio::before { content: "\f0f8"; }
 body .option-card[href*="news.html"] .radio::before { content: "\f1ea"; }
 body .option-card[href*="survivor.html"] .radio::before { content: "\f004"; }
 body .option-card[href*="faq.html"] .radio::before { content: "\f059"; }
-body .option-card.reddit .radio { background: #ffece3 !important; color: #e03d00; }
+body .option-card.reddit .radio { background: #d93a00 !important; color: #ffffff; }
+body .option-card.reddit .radio::before { color: #ffffff; }
 body .option-card.reddit .radio::before {
     content: "\f281";
     font-family: "Font Awesome 6 Brands";
     font-weight: 400;
 }
-body .option-card.featured .radio { background: #dcf5e7 !important; color: #00803e; }
+body .option-card.featured .radio { background: #057a3d !important; color: #ffffff; }
+body .option-card.featured .radio::before { color: #ffffff; }
+body .option-card .radio::before { color: #ffffff; }
 
 /* ---------- 2027 at a glance strip ---------- */
 .ssa-glance {
@@ -537,5 +540,78 @@ body footer.ssa-has-extra .disclaimer { color: #aebdD1 !important; }
     .ssa-nav.ssa-nav-wrap .ssa-nav-list { flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
-    .ssa-toc { padding-right: 3.6rem; }
+    /* Keep contents links clear of the floating buttons on the right (buttons start ~82px from the edge). */
+    .ssa-toc { padding-right: 5.6rem; }
+}
+
+/* ---------- Homepage "Start here" next step ---------- */
+.ssa-next {
+    max-width: 1100px;
+    margin: 1.2rem auto 0;
+    padding: 0 1.1rem;
+}
+.ssa-next-inner {
+    background: #ffffff;
+    border: 1px solid #dbe5f1;
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem 1rem;
+    box-shadow: 0 6px 18px rgba(0, 48, 95, 0.06);
+}
+.ssa-next h2 {
+    margin: 0 0 0.9rem !important;
+    font-size: 1.3rem !important;
+    color: var(--m-primary-dark) !important;
+    text-align: center;
+}
+.ssa-next-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+.ssa-next-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid #c9daf0;
+    border-radius: 12px;
+    background: #f4f8fd;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.ssa-next-card:hover { border-color: var(--m-primary); box-shadow: 0 6px 16px rgba(0, 77, 153, 0.14); transform: translateY(-1px); }
+.ssa-next-card i {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #0b4f9c;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+.ssa-next-card strong { display: block; color: var(--m-primary-dark); font-size: 1rem; line-height: 1.25; }
+.ssa-next-card em { display: block; font-style: normal; color: #475569; font-size: 0.88rem; margin-top: 0.15rem; line-height: 1.3; }
+.ssa-next-more { margin: 0.9rem 0 0 !important; text-align: center; font-size: 0.92rem; color: #475569; }
+.ssa-next-more a { color: var(--m-primary) !important; }
+@media (max-width: 900px) {
+    .ssa-next-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .ssa-next-grid { grid-template-columns: 1fr; }
+}
+
+/* New guide pages: use only the styled bullets, not the browser default as well. */
+body.ssa-new-guide .topic-box ul { list-style: none; }
+body.ssa-new-guide .topic-box ul li::before { top: 0.35rem; }
+
+/* New guide pages: give table cells room so headers do not run together. */
+body.ssa-new-guide table th, body.ssa-new-guide table td { padding: 0.55rem 0.6rem; }
+body.ssa-new-guide table th { min-width: 5.5rem; }
+.ssa-swipe-hint { display: none; }
+@media (max-width: 700px) {
+    body.ssa-new-guide .ssa-swipe-hint { display: block; font-size: 0.9rem; color: #475569; margin: 0.4rem 0 0; }
 }

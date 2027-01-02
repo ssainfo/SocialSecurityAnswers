@@ -148,7 +148,8 @@
     var TOC_PAGES = {
         "/disability": 1, "/medicare": 1, "/survivor": 1, "/retirement": 1, "/tax": 1,
         "/ssi": 1, "/replacement": 1, "/faq": 1, "/ssaonline": 1, "/fraud": 1,
-        "/medicaid": 1, "/housing": 1, "/shelter": 1
+        "/medicaid": 1, "/housing": 1, "/shelter": 1,
+        "/payment-schedule": 1, "/overpayments": 1, "/spouse-benefits": 1, "/tax-withholding": 1, "/ssa-1099": 1
     };
     var TOC_SKIP = /support us|share this|chat assistant|chatbot|get started|need (more )?help|ready to|start your|take action|need help/i;
 
@@ -225,6 +226,9 @@
                 '<li><a href="/medicare.html">Medicare</a></li>' +
                 '<li><a href="/survivor.html">Survivor Benefits</a></li>' +
                 '<li><a href="/calculator.html">Benefits Calculator</a></li>' +
+                '<li><a href="/payment-schedule.html">2027 Payment Schedule</a></li>' +
+                '<li><a href="/spouse-benefits.html">Spousal &amp; Divorced-Spouse Benefits</a></li>' +
+                '<li><a href="/overpayments.html">Overpayments</a></li>' +
                 '<li><a href="/faq.html">FAQ</a></li>' +
               '</ul></div>' +
               '<div class="ssa-footer-col"><p class="ssa-footer-head">Languages</p><ul>' +
@@ -237,6 +241,9 @@
                 '<li><a href="/news.html">News &amp; 2027 Updates</a></li>' +
                 '<li><a href="/ssaonline.html">my Social Security Account</a></li>' +
                 '<li><a href="/tax.html">Social Security &amp; Taxes</a></li>' +
+                '<li><a href="/tax-calculator.html">Social Security Tax Calculator</a></li>' +
+                '<li><a href="/tax-withholding.html">Tax Withholding From Benefits</a></li>' +
+                '<li><a href="/ssa-1099.html">Form SSA-1099</a></li>' +
                 '<li><a href="/about.html">About</a></li>' +
               '</ul></div>' +
             '</div>' +

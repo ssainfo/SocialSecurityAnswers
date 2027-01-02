@@ -7,6 +7,240 @@
 # including /favicon.ico and missing /images/* files.)
 # Existing files and Netlify's pretty URLs (/replacement -> replacement.html) are
 # matched before this rule, so normal pages keep working.
+# Send the .html version of each page to its canonical extensionless URL (301),
+
+# so /tax.html and /tax are not two copies of the same page. Existing files win over
+
+# normal redirects on Netlify, so these are forced with "!".
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/appeal-step1.html"
+  to = "/appeal-step1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/appeal-step2.html"
+  to = "/appeal-step2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/appeal-step3.html"
+  to = "/appeal-step3"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/appeal-step4.html"
+  to = "/appeal-step4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ask-ssa.html"
+  to = "/ask-ssa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calculator.html"
+  to = "/calculator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/disability.html"
+  to = "/disability"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fraud.html"
+  to = "/fraud"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/housing.html"
+  to = "/housing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index-es.html"
+  to = "/index-es"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index-hi.html"
+  to = "/index-hi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index-zh.html"
+  to = "/index-zh"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investments.html"
+  to = "/investments"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicaid.html"
+  to = "/medicaid"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicare.html"
+  to = "/medicare"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicare-changes.html"
+  to = "/medicare-changes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news.html"
+  to = "/news"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/overpayments.html"
+  to = "/overpayments"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/payment-schedule.html"
+  to = "/payment-schedule"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/replacement.html"
+  to = "/replacement"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/retirement.html"
+  to = "/retirement"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shelter.html"
+  to = "/shelter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/spouse-benefits.html"
+  to = "/spouse-benefits"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssa-1099.html"
+  to = "/ssa-1099"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssaonline.html"
+  to = "/ssaonline"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssdi-maximize.html"
+  to = "/ssdi-maximize"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssi.html"
+  to = "/ssi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssi-mistakes.html"
+  to = "/ssi-mistakes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/survivor.html"
+  to = "/survivor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tax.html"
+  to = "/tax"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tax-calculator.html"
+  to = "/tax-calculator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tax-withholding.html"
+  to = "/tax-withholding"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/404.html"
