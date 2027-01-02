@@ -242,6 +242,42 @@
   force = true
 
 [[redirects]]
+  from = "/benefit-tools.html"
+  to = "/benefit-tools"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssdi-appeals.html"
+  to = "/ssdi-appeals"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ssdi-hub.html"
+  to = "/ssdi-hub"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/immigrant-ssn-hub.html"
+  to = "/immigrant-ssn-hub"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicare-coordination.html"
+  to = "/medicare-coordination"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wep-gpo.html"
+  to = "/wep-gpo"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404

@@ -17,7 +17,7 @@
     var TOPICS = [
         {
             id: "payment",
-            kw: ["payment date", "pay day", "payday", "when is my", "when do i get paid", "when will i get paid", "payment schedule", "get paid", "paid this month", "check arrive", "deposit", "payment"],
+            kw: ["payment date", "pay day", "payday", "when is my", "when do i get paid", "when will i get paid", "payment schedule", "get paid", "paid this month", "check arrive", "deposit", "payment", "check come", "money arrive", "when does social security pay", "what day"],
             a: "Social Security retirement, survivors, and disability payments are paid on Wednesdays, based on the birthday of the person whose record pays the benefit: born on the 1st–10th, second Wednesday; 11th–20th, third Wednesday; 21st–31st, fourth Wednesday. People who get both Social Security and SSI, or who started Social Security before May 1997, are paid on the 3rd. SSI is paid on the 1st of the month. If the day falls on a weekend or federal holiday, payment comes the business day before.",
             guide: ["/payment-schedule.html", "2027 payment schedule"],
             src: ["https://www.ssa.gov/pubs/calendar.htm", "SSA: Schedule of Social Security payments"],
@@ -25,7 +25,7 @@
         },
         {
             id: "late",
-            kw: ["late payment", "payment late", "didn't get", "did not get", "not received", "missing payment", "payment missing", "hasn't arrived", "not arrived", "no deposit"],
+            kw: ["late payment", "payment late", "didn't get", "did not get", "not received", "missing payment", "payment missing", "hasn't arrived", "not arrived", "no deposit", "didn't come", "did not come", "never came", "still waiting for my", "where is my check", "where is my payment"],
             a: "SSA says that if your payment does not arrive on the expected date, you should allow three additional mailing days before contacting Social Security. You can check your payment history in your my Social Security account, or call SSA at 1-800-772-1213 (TTY 1-800-325-0778).",
             guide: ["/payment-schedule.html", "2027 payment schedule"],
             src: ["https://www.ssa.gov/pubs/calendar.htm", "SSA: Schedule of Social Security payments"],
@@ -33,7 +33,7 @@
         },
         {
             id: "replace",
-            kw: ["replace", "replacement", "lost card", "lost my card", "stolen card", "new card", "social security card", "ss card", "ssn card", "first ssn", "first-time"],
+            kw: ["replace", "replacement", "lost card", "lost my card", "stolen card", "new card", "social security card", "ss card", "ssn card", "first ssn", "first-time", "card", "lost my social", "name change", "change my name"],
             a: "To replace a Social Security card, request a replacement from SSA, online if you are eligible or at an SSA office. Eligible U.S. citizens 18 or older with no changes can often replace a card online. Replacement cards are limited to 3 per year and 10 in a lifetime, and a replacement card is usually mailed within 5 to 10 business days after SSA processes the application. The card is free. Non-citizens must show original immigration documents.",
             guide: ["/replacement.html", "replacement card guide"],
             src: ["https://www.ssa.gov/number-card/replace-card", "SSA: Replace your Social Security card"],
@@ -41,7 +41,7 @@
         },
         {
             id: "overpayment",
-            kw: ["overpay", "overpaid", "over payment", "paid too much", "owe ssa", "owe social security", "waiver", "pay back", "repay"],
+            kw: ["overpay", "overpaid", "over payment", "paid too much", "owe ssa", "owe social security", "waiver", "pay back", "repay", "owe money", "says i owe", "letter saying i owe", "took my check", "withholding from my check", "notice of overpayment"],
             a: "If SSA says you were paid too much, read the notice right away. You can repay, appeal if you disagree (generally on Form SSA-561), or ask for a waiver if it was not your fault and you cannot afford to repay (Form SSA-632). SSA says it waits at least 30 days after sending the notice before collecting, and if you ask for a waiver or appeal within 30 days, it will not start collecting until it decides your request.",
             guide: ["/overpayments.html", "overpayments guide"],
             src: ["https://www.ssa.gov/manage-benefits/repay-overpaid-benefits", "SSA: Repay overpaid benefits"],
@@ -49,7 +49,7 @@
         },
         {
             id: "spouse",
-            kw: ["spouse", "spousal", "divorced", "ex-wife", "ex wife", "ex-husband", "ex husband", "husband's record", "wife's record", "married"],
+            kw: ["spouse", "spousal", "divorced", "ex-wife", "ex wife", "ex-husband", "ex husband", "husband's record", "wife's record", "married", "wife", "husband", "ex spouse", "my ex", "marriage"],
             a: "A spouse can get up to 50% of a retired or disabled worker's benefit if they start at their own full retirement age, and less if they start earlier (as early as 62). A divorced spouse may qualify on an ex-spouse's record if the marriage lasted at least 10 years, they are at least 62, and they are unmarried. If your spouse or ex-spouse has died, survivor rules apply instead.",
             guide: ["/spouse-benefits.html", "spouse and divorced-spouse benefits"],
             src: ["https://www.ssa.gov/benefits/retirement/planner/applying7.html", "SSA: Benefits for spouses"],
@@ -57,7 +57,7 @@
         },
         {
             id: "survivor",
-            kw: ["survivor", "widow", "widower", "died", "death", "passed away", "deceased"],
+            kw: ["survivor", "widow", "widower", "died", "death", "passed away", "deceased", "passed", "died", "death of my", "lost my husband", "lost my wife"],
             a: "Survivor benefits may be paid to a widow, widower, surviving divorced spouse, children, or dependent parents of a worker who died. SSA says you cannot apply for survivor benefits online; call 1-800-772-1213 or visit a local office. The one-time lump-sum death payment is $255.",
             guide: ["/survivor.html", "survivor benefits guide"],
             src: ["https://www.ssa.gov/benefits/survivors/", "SSA: Survivor benefits"],
@@ -65,7 +65,7 @@
         },
         {
             id: "ssi",
-            kw: ["ssi", "supplemental security", "how much is ssi"],
+            kw: ["ssi", "supplemental security", "how much is ssi", "ssi amount", "supplemental"],
             a: "In 2027, the federal SSI payment is up to $1,029 a month for an individual and $1,544 a month for a couple, after the 3.6% COLA. SSI is for people with limited income and resources who are 65 or older, blind, or disabled. Resource limits are $2,000 for an individual and $3,000 for a couple. SSI is not taxed.",
             guide: ["/ssi.html", "SSI guide"],
             src: [SSA_COLA, "SSA: 2027 COLA fact sheet"],
@@ -73,7 +73,7 @@
         },
         {
             id: "ssdi",
-            kw: ["ssdi", "disability", "disabled", "sga", "trial work"],
+            kw: ["ssdi", "disability", "disabled", "sga", "disabled", "sga"],
             a: "SSDI pays disabled workers who have earned enough work credits. In 2027, the average disabled worker benefit is about $1,701 a month. Substantial gainful activity (SGA) is $1,770 a month for non-blind applicants and $2,950 if blind, and a trial work period month is one with earnings over $1,270.",
             guide: ["/disability.html", "SSDI guide"],
             src: [SSA_COLA, "SSA: 2027 COLA fact sheet"],
@@ -81,7 +81,7 @@
         },
         {
             id: "cola",
-            kw: ["cola", "cost of living", "cost-of-living", "increase", "raise"],
+            kw: ["cola", "cost of living", "cost-of-living", "increase", "raise", "going up", "go up"],
             a: "The COLA for 2027 is 3.6%, starting with payments in January 2027. The average retired worker benefit is about $2,170 a month, and the maximum benefit for a worker retiring at full retirement age is $4,188 a month.",
             guide: ["/news.html", "news and 2027 updates"],
             src: [SSA_COLA, "SSA: 2027 COLA fact sheet"],
@@ -89,7 +89,7 @@
         },
         {
             id: "retirement",
-            kw: ["retire", "retirement", "full retirement age", "fra", "age 62", "at 62", "age 70", "when can i claim", "claim benefits", "delay"],
+            kw: ["retire", "retirement", "full retirement age", "fra", "age 62", "at 62", "age 70", "when can i claim", "claim benefits", "delay", "claiming", "claim", "when to take"],
             a: "You can start retirement benefits as early as 62, but they are reduced if you start before full retirement age. Full retirement age is 67 for people born in 1960 or later. Waiting past full retirement age increases your benefit until age 70. In 2027 the earnings test limit is $25,560 a year if you are under full retirement age all year.",
             guide: ["/retirement.html", "retirement benefits guide"],
             src: ["https://www.ssa.gov/benefits/retirement/planner/agereduction.html", "SSA: Starting benefits early"],
@@ -97,7 +97,7 @@
         },
         {
             id: "medicare",
-            kw: ["medicare", "part b", "part a", "part d", "irmaa", "premium"],
+            kw: ["medicare", "part b", "part a", "part d", "irmaa", "premium", "health insurance at 65"],
             a: "In 2027, the standard Medicare Part B premium is $209.40 a month, the Part A hospital deductible is $1,776, the Part B deductible is $292, and the Part D out-of-pocket cap for covered drugs is $2,400. Higher-income beneficiaries pay more through IRMAA, based on the 2025 tax return.",
             guide: ["/medicare.html", "Medicare 2027 guide"],
             src: ["https://www.medicare.gov/basics/costs/medicare-costs", "Medicare.gov: Medicare costs"],
@@ -137,7 +137,7 @@
         },
         {
             id: "appeal",
-            kw: ["appeal", "denied", "denial", "reconsideration", "hearing", "alj", "judge"],
+            kw: ["appeal", "denied", "denial", "reconsideration", "hearing", "alj", "judge", "turned down", "rejected", "denied my", "reconsider"],
             a: "If SSA denies your claim, you generally have 60 days from receiving the notice to appeal. The levels are reconsideration, a hearing before an administrative law judge (ALJ), Appeals Council review, and federal court. An ALJ hearing is your chance to explain your case to a judge, often with medical and vocational experts.",
             guide: ["/appeal-step1.html", "appeal steps guide"],
             src: ["https://www.ssa.gov/appeals/", "SSA: Appeal a decision"],
@@ -152,10 +152,80 @@
         },
         {
             id: "contact",
-            kw: ["phone number", "call ssa", "contact ssa", "office", "appointment", "talk to someone"],
+            kw: ["phone number", "call ssa", "contact ssa", "office", "appointment", "talk to someone", "phone", "call", "contact", "reach ssa"],
             a: "You can reach SSA at 1-800-772-1213 (TTY 1-800-325-0778), Monday to Friday, or use the SSA office locator to find your local office and appointment options. This website is independent and cannot access SSA records.",
             src: ["https://www.ssa.gov/agency/contact/", "SSA: Contact SSA"],
             guide: ["/ssaonline.html", "my Social Security account guide"]
+        },
+        {
+            id: "immigrant",
+            kw: ["immigrant", "immigration", "noncitizen", "non-citizen", "visa", "h-1b", "h1b", "f-1", "f1 student", "green card", "work permit", "ead", "first ssn", "first social security number", "new ssn", "never had a social security", "international student", "asylum", "refugee"],
+            a: "If you are a noncitizen who needs a Social Security number for the first time, SSA says you can start the application online and then go to a local Social Security office with your documents. Some noncitizens can get a number if they are authorized to work, and some for school or another valid nonwork reason. Bring your original immigration documents, such as your passport, I-94, work permit, or Green Card, as they apply to your status. The card is free and usually arrives by mail in 5 to 10 business days after approval.",
+            guide: ["/immigrant-ssn-hub.html", "immigrant SSN hub"],
+            src: ["https://www.ssa.gov/number-card/request-number-first-time", "SSA: Request a Social Security number for the first time"]
+        },
+        {
+            id: "twp",
+            kw: ["trial work", "trial work period", "twp", "working while on disability", "work on ssdi", "back to work", "return to work", "go back to work", "extended period of eligibility"],
+            a: "On SSDI, the Trial Work Period lets you test working for at least 9 months and still receive full benefits. The 9 months do not have to be in a row; they count if they fall within a rolling 60-month period. In 2027, a month counts if your gross earnings are over $1,270, or if you are self-employed and work more than 80 hours. After the Trial Work Period, a 36-month extended period of eligibility begins. The Trial Work Period does not apply to SSI. You can track your months with our Trial Work Period tracker.",
+            guide: ["/benefit-tools.html#twp-tracker", "Trial Work Period tracker"],
+            src: ["https://www.ssa.gov/oact/cola/twp.html", "SSA: Trial Work Period"]
+        },
+        {
+            id: "earningstest",
+            kw: ["earnings test", "earnings limit", "work while receiving", "working while collecting", "still working", "keep working", "income limit", "earn too much", "working and collecting", "work after claiming"],
+            a: "If you get retirement or survivor benefits and work before full retirement age, the earnings test can temporarily withhold benefits. In 2027, if you are under full retirement age all year, the limit is $25,560 and $1 is withheld for every $2 over it. In the year you reach full retirement age, the limit is $67,920 and $1 is withheld for every $3 over it, counting only earnings before the month you reach full retirement age. Starting with the month you reach full retirement age, there is no earnings limit. Benefits withheld are not lost; SSA recalculates your benefit at full retirement age.",
+            guide: ["/benefit-tools.html#earnings-test", "earnings test calculator"],
+            src: ["https://www.ssa.gov/benefits/retirement/planner/whileworking.html", "SSA: Receiving benefits while working"]
+        },
+        {
+            id: "breakeven",
+            kw: ["break even", "break-even", "breakeven", "claim early or wait", "take it early", "wait until 70", "62 or 70", "when should i claim", "when should i take", "best age to claim", "best time to claim", "62 or wait", "at 62 or wait", "claim early", "wait to claim"],
+            a: "The break-even age is when the total benefits from waiting to claim catch up with the total from claiming earlier. Claiming at 62 reduces your benefit, and waiting past full retirement age increases it until 70. For someone born in 1960 or later, claiming at 62 pays 70% of the full benefit, and waiting until 70 pays 124%. Our break-even calculator compares two claiming ages using your own estimate. Health, savings, work, and survivor benefits also matter.",
+            guide: ["/benefit-tools.html#break-even", "break-even age calculator"],
+            src: ["https://www.ssa.gov/benefits/retirement/planner/delayret.html", "SSA: Delaying retirement"]
+        },
+        {
+            id: "backpay",
+            kw: ["back pay", "backpay", "back payment", "back payments", "past due", "retroactive", "lump sum"],
+            a: "If you are approved for SSDI, SSA may pay benefits for as many as 12 months before you applied, if you were disabled then and meet the other requirements. Generally there is a five-month waiting period, and the first benefit is paid for the sixth full month after the disability began. SSI back payments generally start from when you applied, and large past-due SSI amounts are often paid in installments. Our back pay estimator gives a rough total from the dates you enter.",
+            guide: ["/benefit-tools.html#back-pay", "back pay estimator"],
+            src: ["https://www.ssa.gov/faqs/en/questions/KA-01789.html", "SSA: Disability benefits for months before you apply"]
+        },
+        {
+            id: "credits",
+            kw: ["work credit", "work credits", "credits", "quarters of coverage", "40 credits", "enough credits", "worked enough"],
+            a: "You earn Social Security credits by working and paying Social Security taxes, up to 4 credits a year. In 2027, you earn one credit for every $1,970 in covered earnings, so $7,880 earns all four. You need 40 credits for retirement benefits. For disability, the credits needed depend on your age when the disability began; for example, at 31 or older you generally need 20 credits in the 10 years before it began.",
+            guide: ["/benefit-tools.html#work-credits", "work credits calculator"],
+            src: ["https://www.ssa.gov/planners/credits.html", "SSA: Social Security credits"]
+        },
+        {
+            id: "familymax",
+            kw: ["family maximum", "family max", "maximum family benefit"],
+            a: "The family maximum is the most that can be paid in total each month on one worker's record. For retirement and survivor families, it is figured from the worker's benefit with a formula similar to the benefit formula. For a disabled worker's family, it is 85% of the worker's average indexed monthly earnings, but not less than the worker's benefit and not more than 150% of it. If family members' benefits add up to more than the maximum, they are reduced. A divorced spouse's benefit does not count toward it.",
+            guide: ["/benefit-tools.html#family-maximum", "family maximum calculator"],
+            src: ["https://www.ssa.gov/oact/cola/familymax.html", "SSA: Formula for family maximum benefit"]
+        },
+        {
+            id: "wep",
+            kw: ["wep", "gpo", "windfall", "government pension offset", "fairness act", "pension from work not covered", "teacher pension", "non-covered pension"],
+            a: "The Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) no longer reduce benefits. The Social Security Fairness Act, signed on January 5, 2025, ended both, and SSA says December 2023 is the last month they apply. Benefits payable for January 2024 and later are not reduced by WEP or GPO. If you think your benefit was affected and was not corrected, contact SSA.",
+            guide: ["/wep-gpo.html", "WEP and GPO after the Fairness Act"],
+            src: ["https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html", "SSA: Social Security Fairness Act"]
+        },
+        {
+            id: "coordination",
+            kw: ["medicare and social security", "sign up for medicare", "enroll in medicare", "delay medicare", "medicare at 65", "still working at 65", "employer coverage", "medicare start"],
+            a: "Medicare and Social Security are separate. If you get Social Security, you are usually enrolled in Medicare Part A and Part B automatically when you turn 65. If you are not getting Social Security, you need to sign up, and SSA suggests signing up for Medicare at 65 even if you delay Social Security, because delaying Medicare can cost more later unless you have qualifying coverage through current work. People who get SSDI generally get Medicare after 24 months of disability benefits.",
+            guide: ["/medicare-coordination.html", "Medicare and Social Security coordination"],
+            src: ["https://www.ssa.gov/benefits/medicare/", "SSA: Medicare"]
+        },
+        {
+            id: "tools",
+            kw: ["calculator", "calculators", "estimate my", "checklist", "tracker", "tools"],
+            a: "Our calculators page has estimates for break-even age, spouse and divorced-spouse benefits, survivor benefits, the earnings test, 2027 IRMAA, SSDI and SSI back pay, work credits, and the family maximum. It also has a Trial Work Period month tracker and an overpayment appeal deadline checklist, which save progress only in your browser.",
+            guide: ["/benefit-tools.html", "calculators and checklists"],
+            src: ["https://www.ssa.gov/oact/quickcalc/", "SSA: benefit calculators"]
         }
     ];
 
@@ -171,18 +241,76 @@
         return (" " + s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'$.%\- ]+/g, " ") + " ").replace(/\s+/g, " ");
     }
 
-    function findTopic(q) {
-        var text = norm(q);
-        var best = null, bestScore = 0;
-        TOPICS.forEach(function (t) {
-            var score = 0;
-            t.kw.forEach(function (k) {
-                var re = new RegExp("(^|[^a-z0-9])" + k.replace(/[^a-z0-9 '\-]/g, function (c) { return "\\" + c; }) + "");
-                if (re.test(text)) score += k.length >= 8 || k.indexOf(" ") !== -1 ? 3 : 2;
-            });
-            if (score > bestScore) { bestScore = score; best = t; }
+    // Words that carry little meaning on their own, ignored when comparing words.
+    var STOP = {};
+    ("a an the i me my mine we our you your is are was were be been am do does did can could should would will shall to of in on at for from with about and or but if so it its this that these those what when where why how who which have has had get got there their them they he she his her as by not no any some just please tell know want need does social security ssa benefit benefits").split(" ").forEach(function (w) { STOP[w] = true; });
+
+    // Everyday wording mapped to the words used in the topic keywords.
+    var SYN = {
+        hubby: "husband", wifey: "wife", spouse: "spouse", ex: "ex spouse",
+        passed: "died", passing: "died", dies: "died", death: "died", deceased: "died", gone: "died",
+        cheque: "check", paycheck: "check", deposited: "deposit", deposits: "deposit",
+        denied: "denied", denial: "denied", reject: "denied", rejected: "denied", refused: "denied", turned: "denied",
+        owe: "owe", owed: "owe", owing: "owe", overpaid: "overpayment", overpayment: "overpayment",
+        taxes: "tax", taxed: "taxed", taxable: "taxable",
+        retire: "retirement", retiring: "retirement", retired: "retirement",
+        disabled: "disability", disabilities: "disability",
+        immigrants: "immigrant", visas: "visa", card: "card",
+        working: "work", worked: "work", works: "work", job: "work", employed: "work",
+        earning: "earnings", earn: "earnings", earned: "earnings", income: "income",
+        premiums: "premium", hearings: "hearing", appeals: "appeal", appealing: "appeal",
+        payments: "payment", paid: "paid", paying: "payment",
+        widow: "widow", widowed: "widow", surviving: "survivor",
+        calculate: "calculator", estimate: "calculator", estimator: "calculator"
+    };
+
+    function stem(w) {
+        if (SYN[w]) return SYN[w];
+        if (w.length > 4 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+        return SYN[w] || w;
+    }
+
+    function words(text) {
+        var out = [];
+        text.split(/[^a-z0-9]+/).forEach(function (w) {
+            if (!w || STOP[w]) return;
+            stem(w).split(" ").forEach(function (x) { if (x && !STOP[x]) out.push(x); });
         });
-        return best;
+        return out;
+    }
+
+    // Scores every topic: phrase matches count most, then shared meaningful words.
+    // Returns topics sorted by score so a close second topic can be offered as related.
+    function rankTopics(q) {
+        var text = norm(q);
+        var qWords = words(text);
+        var qSet = {};
+        qWords.forEach(function (w) { qSet[w] = true; });
+        var ranked = TOPICS.map(function (t) {
+            var score = 0;
+            var covered = {};
+            t.kw.forEach(function (k) {
+                var kk = k.replace(/[^a-z0-9 '\-]/g, function (c) { return "\\" + c; });
+                var re = new RegExp("(^|[^a-z0-9])" + kk + "($|[^a-z0-9])");
+                if (re.test(text)) {
+                    score += (k.indexOf(" ") !== -1 || k.indexOf("-") !== -1) ? 4 : (k.length >= 6 ? 3 : 2);
+                    words(k).forEach(function (w) { covered[w] = true; });
+                }
+            });
+            var kwWords = {};
+            t.kw.forEach(function (k) { words(k).forEach(function (w) { kwWords[w] = true; }); });
+            Object.keys(qSet).forEach(function (w) {
+                if (kwWords[w] && !covered[w]) score += 1.5;
+            });
+            return { t: t, score: score };
+        }).filter(function (r) { return r.score > 0; });
+        ranked.sort(function (a, b) { return b.score - a.score; });
+        return ranked;
+    }
+
+    function findTopic(q) {
+        var r = rankTopics(q);
+        return r.length && r[0].score >= 1.5 ? r[0].t : null;
     }
 
     function looksLikeSSN(q) {
@@ -229,10 +357,11 @@
             return;
         }
 
-        var t = findTopic(q);
+        var ranked = rankTopics(q);
+        var t = ranked.length && ranked[0].score >= 1.5 ? ranked[0].t : null;
         var m = addMsg("bot");
         if (!t) {
-            m.appendChild(el("p", null, "I'm not sure about that one. I can help with payment dates, replacement cards, SSI, SSDI, retirement, spouse and survivor benefits, overpayments, Medicare, taxes, the SSA-1099, my Social Security, and appeals."));
+            m.appendChild(el("p", null, "I'm not sure about that one. I can help with payment dates, replacement cards and first SSNs for immigrants, SSI, SSDI and the Trial Work Period, retirement and claiming age, spouse, divorced-spouse and survivor benefits, overpayments, Medicare and IRMAA, taxes, the SSA-1099, my Social Security, appeals, and our calculators."));
             var p = el("p");
             p.appendChild(document.createTextNode("You can also search "));
             p.appendChild(link("https://www.ssa.gov/site/search/?q=" + encodeURIComponent(q), "SSA.gov", true));
@@ -253,12 +382,59 @@
             links.appendChild(link(t.src[0], "Official: " + t.src[1], true));
         }
         m.appendChild(links);
+        var related = ranked.slice(1).filter(function (r) { return r.score >= Math.max(2, ranked[0].score * 0.5); }).slice(0, 2);
+        if (related.length) {
+            var rel = el("p", "ssa-chat-related");
+            rel.appendChild(document.createTextNode("Related: "));
+            related.forEach(function (r, i) {
+                if (i) rel.appendChild(document.createTextNode(" · "));
+                var rb = el("button", "ssa-chat-chip", relatedLabel(r.t));
+                rb.type = "button";
+                rb.addEventListener("click", function () { showTopic(r.t); });
+                rel.appendChild(rb);
+            });
+            m.appendChild(rel);
+        }
         if (t.reddit) {
             var r = el("p", "ssa-chat-reddit");
             r.appendChild(document.createTextNode("Community discussion (not official): "));
             r.appendChild(link(t.reddit[0], "r/SocialSecurity – " + t.reddit[1], true));
             m.appendChild(r);
         }
+        scroll();
+    }
+
+    var LABELS = {
+        payment: "Payment dates", late: "Late payment", replace: "Replacement card", overpayment: "Overpayments",
+        spouse: "Spouse and divorced spouse", survivor: "Survivor benefits", ssi: "SSI", ssdi: "SSDI", cola: "2027 COLA",
+        retirement: "Retirement", medicare: "Medicare", taxed: "Taxes on benefits", withholding: "Tax withholding",
+        "1099": "SSA-1099", account: "my Social Security", appeal: "Appeals", fraud: "Scams", contact: "Contacting SSA",
+        immigrant: "Immigrant SSN", twp: "Trial Work Period", earningstest: "Earnings test", breakeven: "Break-even age",
+        backpay: "Back pay", credits: "Work credits", familymax: "Family maximum", wep: "WEP and GPO", coordination: "Medicare enrollment",
+        tools: "Calculators"
+    };
+    function relatedLabel(t) { return LABELS[t.id] || t.id; }
+
+    function renderTopic(m, t) {
+        m.appendChild(el("p", null, t.a));
+        var links = el("p", "ssa-chat-links");
+        if (t.guide) links.appendChild(link(t.guide[0], "Guide: " + t.guide[1]));
+        if (t.src) {
+            if (links.childNodes.length) links.appendChild(el("span", "ssa-chat-sep", " · "));
+            links.appendChild(link(t.src[0], "Official: " + t.src[1], true));
+        }
+        m.appendChild(links);
+        if (t.reddit) {
+            var r = el("p", "ssa-chat-reddit");
+            r.appendChild(document.createTextNode("Community discussion (not official): "));
+            r.appendChild(link(t.reddit[0], "r/SocialSecurity – " + t.reddit[1], true));
+            m.appendChild(r);
+        }
+    }
+
+    function showTopic(t) {
+        var m = addMsg("bot");
+        renderTopic(m, t);
         scroll();
     }
 
@@ -273,6 +449,32 @@
         panel.hidden = true;
         launcher.setAttribute("aria-expanded", "false");
         launcher.focus();
+    }
+
+    // Lets page buttons and the homepage prompt open the helper, optionally with a question.
+    window.ssaChatOpen = function (question) {
+        if (!panel) return;
+        open();
+        if (question && String(question).trim()) answer(String(question).trim());
+    };
+
+    function wirePagePrompts() {
+        document.querySelectorAll("[data-ssa-open-chat]").forEach(function (node) {
+            if (node.tagName === "FORM") {
+                node.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    var f = node.querySelector("input, textarea");
+                    var q = f ? f.value : "";
+                    if (f) f.value = "";
+                    window.ssaChatOpen(q);
+                });
+            } else {
+                node.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    window.ssaChatOpen(node.getAttribute("data-ssa-question") || "");
+                });
+            }
+        });
     }
 
     function build() {
@@ -308,14 +510,14 @@
         head.appendChild(title);
         head.appendChild(x);
 
-        var note = el("p", "ssa-chat-note", "Independent guide, not the Social Security Administration. Answers use SSA.gov and our guides. Never enter your Social Security number.");
+        var note = el("p", "ssa-chat-note", "Independent guide, not the Social Security Administration. Answers use a prepared set based on SSA.gov and our guides. Never enter your Social Security number.");
 
         log = el("div", "ssa-chat-log");
         log.setAttribute("role", "log");
         log.setAttribute("aria-live", "polite");
 
         var welcome = addMsg("bot");
-        welcome.appendChild(el("p", null, "Hi! Ask a common Social Security question, or pick one below."));
+        welcome.appendChild(el("p", null, "Hi! Describe your situation in your own words, ask a question, or pick one below. Answers come from a prepared set based on SSA.gov pages and our guides; they are not a live lookup."));
         var chips = el("div", "ssa-chat-chips");
         SUGGEST.forEach(function (s) {
             var b = el("button", "ssa-chat-chip", s);
@@ -336,7 +538,7 @@
         input.id = "ssa-chat-input";
         input.type = "text";
         input.autocomplete = "off";
-        input.placeholder = "e.g., When is my payment?";
+        input.placeholder = "Describe your situation or ask a question";
         var send = el("button", "ssa-chat-send", "Send");
         send.type = "submit";
         form.appendChild(label);
@@ -366,6 +568,7 @@
 
         document.body.appendChild(launcher);
         document.body.appendChild(panel);
+        wirePagePrompts();
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);

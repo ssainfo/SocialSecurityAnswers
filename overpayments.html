@@ -189,6 +189,43 @@
                 <p>If SSA denies a waiver, you can appeal that decision.</p>
             </div>
 
+            <div class="topic-box" id="appeal-walkthrough">
+                <h3>Appeal Walkthrough: If You Disagree With the Overpayment</h3>
+                <p>Use an appeal, which SSA calls reconsideration, if you think you were not overpaid or the amount is wrong. SSA says an appeal should be filed only if you disagree with the fact or amount of the overpayment.</p>
+                <ol>
+                    <li><strong>Check the notice.</strong> Compare the months and amounts SSA lists with your own records, such as pay stubs, benefit letters, and reports you sent.</li>
+                    <li><strong>Ask to see your file</strong> if you are not sure what caused the overpayment. SSA says you can ask to see the information it used.</li>
+                    <li><strong>File within 60 days.</strong> SSA says you generally have 60 days after you receive the notice to appeal. SSA assumes you receive a notice 5 days after it is mailed unless you show it arrived later. File online, by contacting SSA, or with Form SSA-561, Request for Reconsideration.</li>
+                    <li><strong>Protect your payments.</strong> For SSI, SSA says that if you ask for an appeal within 60 days of receiving the notice, payments you are currently getting continue until SSA decides. To keep SSA from starting collection while it decides, SSA says to submit the appeal or waiver request before 30 days have passed.</li>
+                    <li><strong>If reconsideration is denied,</strong> you can ask for a hearing before an administrative law judge, then Appeals Council review, and then federal court. See the <a href="/appeal-step3.html">ALJ hearing step</a>.</li>
+                </ol>
+            </div>
+
+            <div class="topic-box" id="waiver-walkthrough">
+                <h3>Waiver Walkthrough: If It Was Not Your Fault</h3>
+                <p>Use a waiver if you were overpaid but believe it was not your fault and you cannot afford to pay it back, or repayment would be unfair. SSA says you can ask for a waiver at any time, and you can ask for a waiver, an appeal, or both.</p>
+                <ol>
+                    <li><strong>Get Form SSA-632,</strong> Request for Waiver of Overpayment Recovery, from SSA's forms page, or ask SSA for it. For SSI, if you think you are not at fault and the overpayment is $2,000 or less, SSA says you may be able to request a waiver by calling 1-800-772-1213.</li>
+                    <li><strong>Explain why it was not your fault,</strong> for example that you reported a change and SSA kept paying, or that SSA gave you incorrect information.</li>
+                    <li><strong>Show your finances.</strong> SSA may ask for proof of income and bills showing that repayment would leave you unable to afford housing, food, clothing, or medical care.</li>
+                    <li><strong>Send it before 30 days have passed</strong> if you want SSA to hold off on collection until it decides.</li>
+                    <li><strong>If the waiver is denied,</strong> you can appeal that decision. SSA may schedule a personal conference where you can review the file and explain your case.</li>
+                </ol>
+            </div>
+
+            <div class="topic-box" id="deadline-checklist">
+                <h3>Overpayment Deadline Checklist</h3>
+                <p>Enter the date on your notice to see estimated deadlines, and check off steps as you go. Your entries are saved only in this browser.</p>
+                <div class="tool-fields">
+                    <div class="tool-field"><label for="op-notice">Date on the overpayment notice</label><input type="date" id="op-notice"></div>
+                    <div class="tool-field"><label for="op-received">Date you received it (optional)</label><input type="date" id="op-received"></div>
+                </div>
+                <div class="tool-result" id="op-dates" role="status" aria-live="polite"></div>
+                <ul class="check-steps" id="op-steps"></ul>
+                <button type="button" class="tool-btn tool-btn-secondary" id="op-clear">Clear checklist</button>
+                <p class="tool-source">Sources: <a href="https://www.ssa.gov/appeals/" target="_blank" rel="noopener">SSA: Appeals</a>, <a href="https://www.ssa.gov/manage-benefits/repay-overpaid-benefits" target="_blank" rel="noopener">SSA: Repay overpaid benefits</a>, and <a href="https://www.ssa.gov/ssi/text-overpay-ussi.htm" target="_blank" rel="noopener">SSA: Understanding SSI overpayments</a>. Also on the <a href="/benefit-tools.html#overpayment-deadlines">calculators and checklists page</a>.</p>
+            </div>
+
             <div class="topic-box">
                 <h3>Official SSA Resources</h3>
                 <ul>
@@ -205,6 +242,8 @@
                     <li><a href="/disability.html">Disability (SSDI)</a> – work rules that can lead to overpayments</li>
                     <li><a href="/ssi.html">SSI</a> – income and resource reporting</li>
                     <li><a href="/faq.html">FAQ</a></li>
+                    <li><a href="/ssdi-appeals.html">SSDI appeal process</a></li>
+                    <li><a href="/benefit-tools.html">Calculators and checklists</a></li>
                     <li><a href="/payment-schedule.html">2027 payment schedule</a></li>
                 </ul>
             </div>
@@ -264,6 +303,7 @@
 
 
     <script src="script.js"></script>
+    <script src="/tools.js" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const menuToggle = document.querySelector('.menu-toggle');

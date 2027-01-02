@@ -774,3 +774,53 @@ body.dark-mode .ssa-chat-input, [data-theme="dark"] .ssa-chat-input { background
 
 /* Leave room so the question-helper button does not cover the end of the page. */
 body { padding-bottom: 76px; }
+
+/* ---------- Calculators, tools, and checklists (benefit-tools) ---------- */
+.tool-jump { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0 1.2rem; }
+.tool-jump a { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid #004d99; border-radius: 999px; color: #004d99; text-decoration: none; font-weight: 600; font-size: 0.95rem; background: #fff; }
+.tool-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 12px; margin: 0.9rem 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+.tool-card > summary { cursor: pointer; padding: 0.9rem 1.1rem; list-style-position: inside; }
+.tool-card > summary h2 { display: inline; font-size: 1.25rem; margin: 0; color: #004d99; }
+.tool-card[open] > summary { border-bottom: 1px solid #e3e9f2; }
+.tool-body { padding: 1rem 1.1rem 1.2rem; }
+.tool-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem 1rem; margin: 0.8rem 0; }
+.tool-field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.tool-field input, .tool-field select, .tool-field textarea { width: 100%; box-sizing: border-box; padding: 0.6rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 1rem; background: #fff; }
+.tool-field small { display: block; color: #52607a; margin-top: 0.25rem; }
+.tool-wide { grid-column: 1 / -1; }
+.tool-age { display: flex; gap: 0.5rem; }
+.tool-check label { font-weight: 500; }
+.tool-check input { width: auto; margin-right: 0.4rem; }
+.tool-btn { background: #004d99; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.2rem; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; margin: 0.2rem 0.4rem 0.2rem 0; }
+.tool-btn:hover { background: #00305f; }
+.tool-btn-secondary { background: #e2e8f0; color: #1e293b; }
+.tool-btn-secondary:hover { background: #cbd5e1; }
+.tool-result { margin-top: 0.9rem; }
+.tool-result:not(:empty) { background: #f0f8ff; border: 1px solid #c3d7ff; border-radius: 10px; padding: 0.8rem 1rem; }
+.tool-result p { margin: 0.4rem 0; }
+.tool-error { color: #b91c1c; font-weight: 600; }
+.tool-note { color: #52607a; font-size: 0.92rem; }
+.tool-source { margin-top: 0.8rem; font-size: 0.95rem; }
+.tool-table-wrap { overflow-x: auto; }
+.tool-table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; background: #fff; }
+.tool-table th, .tool-table td { border: 1px solid #dbe4f0; padding: 0.4rem 0.6rem; text-align: left; }
+.tool-table th { background: #e8f0fb; }
+.check-list, .check-steps { list-style: none; padding-left: 0; }
+.check-list li { padding: 0.35rem 0; border-bottom: 1px solid #eef2f7; }
+.check-steps li { padding: 0.35rem 0; }
+.check-steps label { display: flex; gap: 0.5rem; align-items: flex-start; }
+.check-steps input { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; flex: none; }
+.check-remove { margin-left: 0.6rem; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; padding: 0.15rem 0.5rem; cursor: pointer; }
+.ssa-sources a { word-break: break-word; }
+
+/* ---------- Homepage question prompt ---------- */
+.ssa-ask-home { max-width: 1100px; margin: 1.2rem auto; padding: 0 1rem; }
+.ssa-ask-home-inner { background: #f1f6fd; border: 1px solid #c9daf2; border-radius: 14px; padding: 1.1rem 1.2rem; }
+.ssa-ask-home h2 { margin: 0 0 0.3rem; font-size: 1.4rem; color: #004d99; }
+.ssa-ask-home p { margin: 0.2rem 0 0.7rem; }
+.ssa-ask-home form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ssa-ask-home input { flex: 1 1 260px; min-width: 0; padding: 0.7rem 0.8rem; border: 1px solid #b8c7dc; border-radius: 10px; font: inherit; font-size: 1rem; }
+.ssa-ask-home button { background: #004d99; color: #fff; border: none; border-radius: 10px; padding: 0.7rem 1.2rem; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.ssa-ask-home .ssa-ask-note { font-size: 0.88rem; color: #52607a; margin-top: 0.5rem; }
+.ssa-chat-related { font-size: 0.9rem; }
+

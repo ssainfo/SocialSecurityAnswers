@@ -487,6 +487,20 @@
                 <p><strong>Senior Deduction Tip (2025–2028):</strong> If you are 65 or older, you may claim an extra $6,000 deduction ($12,000 if both spouses qualify). This deduction phases out above $75,000 / $150,000 of income and can significantly reduce or eliminate the tax you ultimately pay on your benefits.</p>
             </div>
 
+            <div class="topic-box" id="tax-worksheet">
+                <h3>Social Security Benefits Worksheet (Estimate)</h3>
+                <p>Fill in the worksheet to estimate how much of your Social Security benefits may be taxable for federal income tax. It follows the IRS method: combined income is your other income plus tax-exempt interest plus half of your benefits. The thresholds are $25,000 and $34,000 for single, head of household, or qualifying surviving spouse filers, and $32,000 and $44,000 for married filing jointly. If you are married filing separately and lived with your spouse at any time during the year, up to 85% of benefits is taxable.</p>
+                <div class="tool-fields">
+                    <div class="tool-field"><label for="tw-status">Filing status</label><select id="tw-status"><option value="single">Single, head of household, or qualifying surviving spouse</option><option value="joint">Married filing jointly</option><option value="separate-together">Married filing separately and lived with spouse during the year</option><option value="separate-apart">Married filing separately and lived apart from spouse all year</option></select></div>
+                    <div class="tool-field"><label for="tw-benefits">Social Security benefits for the year ($)</label><input type="number" id="tw-benefits" min="0"><small>Box 5 of Form SSA-1099.</small></div>
+                    <div class="tool-field"><label for="tw-other">Other income ($)</label><input type="number" id="tw-other" min="0"><small>Income other than Social Security, such as wages, pensions, and taxable interest, before subtracting benefits.</small></div>
+                    <div class="tool-field"><label for="tw-exempt">Tax-exempt interest ($)</label><input type="number" id="tw-exempt" min="0"></div>
+                </div>
+                <button type="button" class="tool-btn" id="tw-go">Fill in the worksheet</button>
+                <div class="tool-result" id="tw-out" role="status" aria-live="polite"></div>
+                <p class="tool-source">Official source: <a href="https://www.irs.gov/publications/p915" target="_blank" rel="noopener">IRS Publication 915, Social Security and Equivalent Railroad Retirement Benefits</a>. This worksheet does not include adjustments such as student loan interest or IRA deductions, and it does not calculate the tax itself. Use the official worksheet or tax software for your return.</p>
+            </div>
+
             <!-- More Examples (including ITIN / missing earnings) -->
             <div class="topic-box">
                 <h3>Real-World Examples (2026)</h3>
@@ -605,6 +619,7 @@
                     <li><a href="/tax-withholding.html">Federal tax withholding from Social Security</a> – have 7%, 10%, 12%, or 22% withheld with Form W-4V</li>
                     <li><a href="/ssa-1099.html">Form SSA-1099 explained</a> – when your benefit statement arrives and how to get a replacement</li>
                     <li><a href="/tax-calculator.html">Social Security tax calculator</a> – estimate the taxable part of your benefits</li>
+                    <li><a href="/benefit-tools.html">Social Security calculators and checklists</a></li>
                 </ul>
             </div>
 
@@ -659,5 +674,6 @@
     <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <script src="script.js"></script>
+    <script src="/tax-worksheet.js" defer></script>
 </body>
 </html>
