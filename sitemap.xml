@@ -3,7 +3,7 @@
 <!-- Canonical URLs (non-www, extensionless). lastmod = date of last change to the page. -->
   <url>
     <loc>https://ssaanswers.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://ssaanswers.com/retirement</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -38,17 +38,17 @@
   </url>
   <url>
     <loc>https://ssaanswers.com/disability</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://ssaanswers.com/survivor</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://ssaanswers.com/tax</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://ssaanswers.com/faq</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -73,17 +73,17 @@
   </url>
   <url>
     <loc>https://ssaanswers.com/ssi</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://ssaanswers.com/calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://ssaanswers.com/news</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://ssaanswers.com/tax-calculator</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -105,5 +105,30 @@
     <loc>https://ssaanswers.com/shelter</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://ssaanswers.com/payment-schedule</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://ssaanswers.com/overpayments</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://ssaanswers.com/spouse-benefits</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://ssaanswers.com/tax-withholding</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://ssaanswers.com/ssa-1099</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.70</priority>
   </url>
 </urlset>
