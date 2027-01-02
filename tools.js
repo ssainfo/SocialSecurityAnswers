@@ -263,13 +263,26 @@
             var onset = ymIndex($("bp-onset").value);
             if (isNaN(onset)) return err("bp-out", "Enter the month SSA found (or you expect SSA to find) your disability began.");
             var als = $("bp-als") && $("bp-als").checked;
-            var afterWait = als ? onset : onset + 5; // benefits start the month after 5 full waiting months
+            var dayEl = $("bp-onset-day");
+            var firstDay = !!(dayEl && dayEl.checked);
+            // POMS DI 10105.070: the waiting period begins with the first month the person
+            // was disabled for the entire month, i.e. onset on or before the first day of the month.
+            // Benefits begin the first full calendar month after the 5-month waiting period.
+            var waitStart = firstDay ? onset : onset + 1;
+            var afterWait = als ? onset : waitStart + 5;
             var retroLimit = app - 12;
             first = Math.max(afterWait, retroLimit);
-            notes.push("SSDI can be paid for up to 12 months before the month you applied, but generally only after a five-month waiting period. " + (als ? "No waiting period applies for ALS approved on or after July 23, 2020. " : "Counting the onset month as a full month, benefits here start with " + ymText(afterWait) + "; if your disability began later in the onset month, the start can be one month later. ") + "The earliest month payable based on your application is " + ymText(retroLimit) + ". The estimate starts with whichever of these is later.");
+            if (als) {
+                notes.push("No waiting period applies for ALS approved on or after July 23, 2020, so benefits can start with the onset month, subject to the 12-month limit on payments before the application.");
+            } else {
+                notes.push("SSDI can be paid for up to 12 months before the month you applied, but generally only after a five-month waiting period. The waiting period starts with the first full calendar month of disability. " +
+                    (firstDay ? "Because the disability began on the 1st, " + ymText(onset) + " counts as the first waiting month, and benefits start with " + ymText(afterWait) + "." : "Because the disability began after the 1st, the first waiting month is " + ymText(waitStart) + ", and benefits start with " + ymText(afterWait) + ".") +
+                    " The earliest month payable based on your application is " + ymText(retroLimit) + ". The estimate starts with whichever of these is later.");
+            }
         } else {
-            first = app;
-            notes.push("SSI back payments generally start with the month after you applied or became eligible, whichever is later. This estimate counts from the month you applied, so it may be one month high.");
+            // 20 CFR 416.501: SSI is not paid for any period before the first month following the month the application is filed.
+            first = app + 1;
+            notes.push("SSI is not paid for the month you applied. Back payments start with the month after you applied, or the month after you became eligible if that is later. If you became eligible after you applied, your first payable month can be later than " + ymText(first) + ".");
         }
         var months = Math.max(0, dec - first + 1);
         var total = months * amt;
@@ -284,6 +297,9 @@
 
     // ---------------- Work credits ----------------
     var DURATION = [[28, 6], [30, 8], [34, 12], [38, 16], [42, 20], [44, 22], [46, 24], [48, 26], [50, 28], [52, 30], [54, 32], [56, 34], [58, 36], [60, 38], [62, 40]];
+    // Official SSA amounts of earnings needed for one credit (quarter of coverage), 1978-2027.
+    // Source: https://www.ssa.gov/oact/cola/QC.html
+    var QC = {1978:250,1979:260,1980:290,1981:310,1982:340,1983:370,1984:390,1985:410,1986:440,1987:460,1988:470,1989:500,1990:520,1991:540,1992:570,1993:590,1994:620,1995:630,1996:640,1997:670,1998:700,1999:740,2000:780,2001:830,2002:870,2003:890,2004:900,2005:920,2006:970,2007:1000,2008:1050,2009:1090,2010:1120,2011:1120,2012:1130,2013:1160,2014:1200,2015:1220,2016:1260,2017:1300,2018:1320,2019:1360,2020:1410,2021:1470,2022:1510,2023:1640,2024:1730,2025:1810,2026:1890,2027:1970};
     function credits() {
         var lines = $("wc-earnings").value.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
         var byYear = {};
@@ -296,16 +312,29 @@
         });
         if (bad) return err("wc-out", "Use one year per line, like: 2024, 32000");
         if (!lines.length) return err("wc-out", "Enter at least one year of earnings.");
-        var perCredit = num("wc-per");
-        if (isNaN(perCredit) || perCredit <= 0) perCredit = CREDIT_2027;
-        var total = 0, rows = "";
+        var override = num("wc-per");
+        var useOverride = !isNaN(override) && override > 0;
+        var total = 0, rows = "", skipped = [];
         Object.keys(byYear).sort().forEach(function (y) {
-            var c = Math.min(4, Math.floor(byYear[y] / perCredit));
+            y = parseInt(y, 10);
+            var per = useOverride ? override : QC[y];
+            if (!per) {
+                skipped.push(y);
+                rows += "<tr><td>" + y + "</td><td>" + money0(byYear[y]) + "</td><td>" + money0(0).replace("$0", "—") + "</td><td>Not counted</td></tr>";
+                return;
+            }
+            var c = Math.min(4, Math.floor(byYear[y] / per));
             total += c;
-            rows += "<tr><td>" + y + "</td><td>" + money0(byYear[y]) + "</td><td>" + c + "</td></tr>";
+            rows += "<tr><td>" + y + "</td><td>" + money0(byYear[y]) + "</td><td>" + money0(per) + "</td><td>" + c + "</td></tr>";
         });
-        var html = "<p><strong>Estimate.</strong> Using " + money0(perCredit) + " of covered earnings per credit, the years you entered give about <strong>" + total + "</strong> credits.</p>" +
-            '<div class="tool-table-wrap"><table class="tool-table"><thead><tr><th>Year</th><th>Earnings</th><th>Credits (max 4)</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+        var html = "<p><strong>Estimate.</strong> " + (useOverride ? "Using your amount of " + money0(override) + " per credit for every year, " : "Using SSA's official amount per credit for each year, ") + "the years you entered give about <strong>" + total + "</strong> credits.</p>" +
+            '<div class="tool-table-wrap"><table class="tool-table"><thead><tr><th>Year</th><th>Earnings</th><th>Earnings per credit</th><th>Credits (max 4)</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+        if (skipped.length) {
+            html += "<p>Not counted: " + skipped.join(", ") + ". " +
+                (skipped.some(function (y) { return y < 1978; }) ? "Before 1978, credits were based on calendar quarters, and wages of $50 in a quarter earned one credit, so a yearly total cannot be converted accurately. " : "") +
+                (skipped.some(function (y) { return y > 2027; }) ? "SSA has not published the amount per credit for years after 2027. " : "") +
+                "Enter an amount in the optional override box only if you want to apply one amount to every year.</p>";
+        }
         html += "<p>Retirement: you need 40 credits. " + (total >= 40 ? "The years entered meet that." : "The years entered are " + (40 - total) + " short, if these are all your working years.") + "</p>";
         var age = num("wc-age");
         if (!isNaN(age) && age > 0) {
@@ -320,7 +349,7 @@
             html += "<p><strong>Disability, recent work test:</strong> " + recent + "</p>";
             html += "<p><strong>Disability, duration test:</strong> " + (dur ? "SSA's table says that if disability begins at " + (dur[0] === 28 ? "age 28 or earlier" : "about age " + dur[0]) + ", you generally need about " + dur[1] + " credits (" + (dur[1] / 4) + " years of work)." : "For disability beginning after 62, the requirement approaches 40 credits.") + " This table is an estimate and does not cover all situations.</p>";
         }
-        html += '<p class="tool-note">Estimate only. The amount needed for one credit changes each year (it was $1,890 in 2026 and is $1,970 in 2027), and this tool uses one amount for every year. Your my Social Security account shows your official earnings record.</p>';
+        html += '<p class="tool-note">Estimate only. The amount needed for one credit changes each year. It was $1,640 in 2023, $1,730 in 2024, $1,810 in 2025, $1,890 in 2026, and $1,970 in 2027. Your my Social Security account shows your official earnings record.</p>';
         out("wc-out", html);
     }
 

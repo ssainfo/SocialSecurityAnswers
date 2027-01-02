@@ -568,6 +568,24 @@
 
         document.body.appendChild(launcher);
         document.body.appendChild(panel);
+
+        // On phones the floating button can cover page text, so dock it in the
+        // shared header next to the Menu button. Larger screens keep it floating.
+        var phone = window.matchMedia("(max-width: 700px)");
+        var placeLauncher = function () {
+            var row = document.querySelector(".ssa-header .ssa-toprow");
+            var menuBtn = row && row.querySelector(".ssa-menu-toggle");
+            if (phone.matches && row && menuBtn) {
+                if (launcher.parentNode !== row) row.insertBefore(launcher, menuBtn);
+                launcher.classList.add("ssa-chat-in-header");
+            } else {
+                if (launcher.parentNode !== document.body) document.body.appendChild(launcher);
+                launcher.classList.remove("ssa-chat-in-header");
+            }
+        };
+        placeLauncher();
+        if (phone.addEventListener) phone.addEventListener("change", placeLauncher);
+        else if (phone.addListener) phone.addListener(placeLauncher);
         wirePagePrompts();
     }
 

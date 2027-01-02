@@ -280,7 +280,7 @@
             <details class="tool-card" id="back-pay">
                 <summary><h2>SSDI and SSI Back Pay Estimator</h2></summary>
                 <div class="tool-body">
-                <p>Estimate past-due benefits. SSDI can be paid for up to 12 months before you applied, generally after a five-month waiting period. SSI back pay generally starts from when you applied.</p>
+                <p>Estimate past-due benefits. SSDI can be paid for up to 12 months before you applied, generally after a five-month waiting period. SSI back pay generally starts the month after you applied.</p>
                 <div class="tool-fields">
                     <div class="tool-field"><label for="bp-type">Benefit</label><select id="bp-type"><option value="ssdi">SSDI (disability)</option><option value="ssi">SSI</option></select></div>
                     <div class="tool-field">
@@ -292,6 +292,7 @@
                     <div class="tool-field"><label for="bp-decision">Last month to count (for example, the month before payments start)</label><input type="month" id="bp-decision"></div>
                     <div id="bp-ssdi-fields">
                     <div class="tool-field"><label for="bp-onset">Month your disability began (onset)</label><input type="month" id="bp-onset"></div>
+                    <div class="tool-field tool-check"><label><input type="checkbox" id="bp-onset-day"> My disability began on the 1st day of the onset month</label><small>The five-month waiting period starts with the first full calendar month of disability. If onset was after the 1st, that month does not count as a waiting month.</small></div>
                     <div class="tool-field tool-check"><label><input type="checkbox" id="bp-als"> ALS (no waiting period if approved on or after July 23, 2020)</label></div>
                     </div>
                 </div>
@@ -309,8 +310,8 @@
                     <div class="tool-field tool-wide"><label for="wc-earnings">Yearly covered earnings, one year per line</label><textarea id="wc-earnings" rows="6" placeholder="2023, 28000&#10;2024, 31000&#10;2025, 1500"></textarea></div>
                     <div class="tool-field">
                         <label for="wc-per">Earnings needed for one credit ($)</label>
-                        <input type="number" id="wc-per" value="1970">
-                        <small>2027 amount. Earlier years needed less; change it if you want.</small>
+                        <input type="number" id="wc-per" placeholder="Leave blank to use each year's official amount">
+                        <small>Optional. Leave blank to use SSA's official amount for each year (1978–2027). If you enter an amount, it is used for every year.</small>
                     </div>
                     <div class="tool-field">
                         <label for="wc-age">Age when disability began (optional)</label>

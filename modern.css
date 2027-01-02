@@ -824,3 +824,52 @@ body { padding-bottom: 76px; }
 .ssa-ask-home .ssa-ask-note { font-size: 0.88rem; color: #52607a; margin-top: 0.5rem; }
 .ssa-chat-related { font-size: 0.9rem; }
 
+
+/* ---------- Phones: question helper docked in the header so it does not cover page text ---------- */
+@media (max-width: 700px) {
+    .ssa-toprow .ssa-chat-launcher.ssa-chat-in-header {
+        position: static;
+        left: auto;
+        bottom: auto;
+        margin-left: auto;
+        min-height: 44px;
+        padding: 0.45rem 0.8rem;
+        font-size: 0.92rem;
+        border-width: 1px;
+        box-shadow: none;
+        white-space: nowrap;
+        flex: none;
+    }
+    .ssa-toprow .ssa-chat-launcher.ssa-chat-in-header + .ssa-menu-toggle { margin-left: 0; }
+    .ssa-toprow { gap: 0.5rem; }
+    .ssa-toprow .ssa-brand-logo { max-width: 120px; height: auto; }
+}
+@media (max-width: 430px) {
+    .ssa-toprow .ssa-chat-launcher.ssa-chat-in-header .ssa-chat-label { display: none; }
+    .ssa-toprow .ssa-chat-launcher.ssa-chat-in-header { padding: 0.45rem 0.6rem; }
+}
+
+/* ---------- Sources and last-updated note ---------- */
+.ssa-page-sources {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 1rem 1.2rem;
+    background: #f1f6fd;
+    border: 1px solid #c9daf2;
+    border-radius: 12px;
+    color: #1e293b;
+    font-size: 0.98rem;
+    text-align: left;
+}
+.ssa-page-sources h2 { font-size: 1.15rem; margin: 0 0 0.4rem; color: #004d99; }
+.ssa-page-sources ul { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
+.ssa-page-sources li { margin: 0.2rem 0; }
+.ssa-page-sources p { margin: 0.3rem 0 0; }
+.ssa-page-sources .ssa-updated { font-weight: 600; }
+[data-theme="dark"] .ssa-page-sources, body.dark-mode .ssa-page-sources { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+
+/* ---------- Desktop menu: fit the added Tools and hub links on one line on wide screens ---------- */
+@media (min-width: 1366px) {
+    .ssa-header-inner { max-width: 1560px; }
+    .ssa-nav-list a { padding-left: 0.34rem; padding-right: 0.34rem; }
+}
